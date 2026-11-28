@@ -2,3 +2,5 @@
 # Copyright (c) 2026 Cledoo
 from . import controllers
 from . import models
+from . import lib
+from . import wizard

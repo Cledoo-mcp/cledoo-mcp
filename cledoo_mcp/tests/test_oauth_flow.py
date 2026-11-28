@@ -116,7 +116,7 @@ class TestOAuthAuthorize(HttpCase):
 
     def test_portal_user_cannot_authorize(self):
         # Wiring an autonomous agent into the DB is internal-users-only in
-        # the free module (granular consent scopes are an MCP Pro feature).
+        # the base flow (granular consent scopes come from the scope picker).
         gf = "group_ids" if "group_ids" in self.env["res.users"]._fields else "groups_id"
         self.env["res.users"].create({
             "name": "Portal Paul", "login": "portal.paul",

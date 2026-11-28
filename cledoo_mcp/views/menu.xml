@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later ; Copyright (c) 2026 Cledoo -->
+<odoo>
+  <record id="action_mcp_settings" model="ir.actions.act_window">
+    <field name="name">Settings</field>
+    <field name="res_model">res.config.settings</field>
+    <field name="view_mode">form</field>
+    <field name="context">{'module': 'cledoo_mcp', 'bin_size': False}</field>
+  </record>
+
+  <menuitem id="menu_mcp_root" name="MCP"
+            web_icon="cledoo_mcp,static/description/icon.png"
+            groups="base.group_system" sequence="250"/>
+
+  <menuitem id="menu_mcp_activity" name="Activity"
+            parent="menu_mcp_root" action="action_mcp_audit_log"
+            sequence="10"/>
+  <menuitem id="menu_mcp_alerts" name="Alerts"
+            parent="menu_mcp_root" action="action_mcp_behavior_alert"
+            sequence="20"/>
+
+  <menuitem id="menu_mcp_rules" name="Rules"
+            parent="menu_mcp_root" sequence="30"/>
+  <menuitem id="menu_mcp_policy" name="Policies"
+            parent="menu_mcp_rules" action="action_mcp_policy"
+            sequence="10"/>
+  <menuitem id="menu_mcp_mask" name="Data privacy"
+            parent="menu_mcp_rules" action="action_mcp_mask_rule"
+            sequence="20"/>
+  <menuitem id="menu_mcp_quota" name="Quotas"
+            parent="menu_mcp_rules" action="action_mcp_quota"
+            sequence="30"/>
+  <menuitem id="menu_mcp_behavior_rules" name="Alert detectors"
+            parent="menu_mcp_rules" action="action_mcp_behavior_rule"
+            sequence="40"/>
+
+  <menuitem id="menu_mcp_connections" name="Connections"
+            parent="menu_mcp_root" sequence="40"/>
+  <menuitem id="menu_mcp_oauth_tokens" name="AI clients"
+            parent="menu_mcp_connections" action="action_mcp_oauth_token"
+            sequence="10"/>
+  <menuitem id="menu_mcp_apikeys" name="API keys"
+            parent="menu_mcp_connections" action="action_res_users_apikeys_mcp"
+            sequence="20"/>
+
+  <menuitem id="menu_mcp_config" name="Configuration"
+            parent="menu_mcp_root" sequence="90"/>
+  <menuitem id="menu_mcp_settings" name="Settings"
+            parent="menu_mcp_config" action="action_mcp_settings"
+            sequence="10"/>
+  <menuitem id="menu_mcp_model_profile" name="Featured models"
+            parent="menu_mcp_config" action="action_mcp_model_profile"
+            sequence="20"/>
+</odoo>

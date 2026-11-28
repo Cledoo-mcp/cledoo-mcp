@@ -8,7 +8,7 @@ a mid-size database has 500+ models, which costs the agent a screenful
 of tokens on the very first call of every session. This is a *guidance*
 layer, not an access-control one: ACLs still decide what is readable,
 and pattern=/all=true still search everything (deny-by-default policy
-is an MCP Pro feature)."""
+lives in mcp.policy)."""
 from odoo import fields, models
 
 

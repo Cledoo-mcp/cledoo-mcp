@@ -118,7 +118,7 @@ class McpOAuthCode(models.Model):
 
     def _scope_vals(self):
         """Consent-scope values to copy onto the tokens minted from this
-        code. Lite: none; MCP Pro overrides (scope columns live there)."""
+        code. Base: none; the governance layer overrides (scope columns live there)."""
         return {}
 
     def _consume(self, raw_code, client_id, redirect_uri):
@@ -239,7 +239,7 @@ class McpOAuthToken(models.Model):
 
     def _rotation_scope_vals(self):
         """Scope values to carry over when this refresh token rotates.
-        Lite: none; MCP Pro overrides."""
+        Base: none; the governance layer overrides."""
         return {}
 
     @api.autovacuum

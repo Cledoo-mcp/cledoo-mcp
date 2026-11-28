@@ -7,4 +7,13 @@ from . import oauth
 from . import model_profile
 from . import activity
 from . import session
-from . import telemetry
+from . import policy
+from . import audit
+from . import oauth_scopes
+from . import apikey_scopes
+from . import mask_rule
+from . import quota
+from . import outbound
+from . import behavior
+from . import apps
+from . import governance

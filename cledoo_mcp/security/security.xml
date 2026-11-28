@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: LGPL-3.0-or-later ; Copyright (c) 2026 Cledoo -->
+<odoo>
+  <!-- No category/privilege link here on purpose: res.groups exposes
+       category_id directly on Odoo 18 but via res.groups.privilege on
+       Odoo 19; membership is managed from Settings > MCP Server instead
+       (AI access mode > MCP Superpower users). -->
+  <record id="group_superpower" model="res.groups">
+    <field name="name">MCP Superpower</field>
+    <field name="comment">AI connections of these users work without the
+      MCP guardrails when the AI access mode is "Guardrails, except MCP
+      Superpower users". Keep it to a few trusted people.</field>
+  </record>
+</odoo>

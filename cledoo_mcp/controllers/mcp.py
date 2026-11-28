@@ -5,7 +5,7 @@
 Gated by the `cledoo_mcp.enabled` system parameter (Settings toggle,
 404 when off). Auth is a native Odoo API key or an OAuth access token
 (see lib/auth.py resolve_bearer). Tool dispatch goes through the
-`mcp.gateway` AbstractModel seam (models/gateway.py) so MCP Pro can
+`mcp.gateway` AbstractModel seam (models/gateway.py) so the governance layer can
 `_inherit` it and layer governance without touching this controller.
 """
 import json
@@ -68,8 +68,8 @@ def _tool_error_result(req_id, exc):
             {"error": exc.message, "code": exc.code})}],
         "isError": True,
     }
-    # Optional MCP Apps hint (e.g. Pro's policy-denial explainer card):
-    # only set on the free wire when a caller explicitly attaches one, so
+    # Optional MCP Apps hint (e.g. the governance layer's policy-denial explainer card):
+    # only set when a caller explicitly attaches one, so
     # a plain ToolError still produces the exact byte-for-byte result it
     # always has.
     if getattr(exc, "meta", None):
@@ -116,7 +116,7 @@ class McpController(http.Controller):
                 headers=[("Content-Type", "application/json"),
                          ("Retry-After", str(int(retry_after) + 1))],
                 status=429)
-        # A9 sessions: after auth AND after the (cheap, in-memory) rate
+        # Sessions: after auth AND after the (cheap, in-memory) rate
         # limiter, so a revoked runaway client is throttled before it can
         # hammer the per-request mcp.session lookup. A revoked session
         # answers 404 so the client re-initializes (MCP spec); an unknown
@@ -207,7 +207,7 @@ class McpController(http.Controller):
         return origin.rstrip("/") in allowed
 
     def _session_gate(self, details, principal):
-        """A9 session gate + touch for requests carrying an Mcp-Session-Id
+        """Session gate + touch for requests carrying an Mcp-Session-Id
         header. Returns a 404 response for a revoked session, None
         otherwise. Session bookkeeping must never break transport: own
         savepoint + catch-all, same contract as _track()."""
@@ -268,9 +268,9 @@ class McpController(http.Controller):
             "session_id": request.httprequest.headers.get("Mcp-Session-Id"),
             "remote_addr": request.httprequest.remote_addr,
             "request_id": req.id,
-            # Additive seam field (see SPEC-licensing-and-pro.md Phase 3):
+            # Additive seam field:
             # lets governance overrides bind audit/quota/consent decisions
-            # to the actual credential, and lite stamp chatter messages.
+            # to the actual credential, and the base stamps chatter messages.
             "principal": {"kind": details["kind"], "uid": details["uid"],
                           "token_id": details["token_id"],
                           "apikey_id": details.get("apikey_id")},
@@ -316,7 +316,7 @@ class McpController(http.Controller):
             try:
                 # Ingress-side hygiene: rehydrate array/object params that
                 # LLM clients serialized as JSON strings, BEFORE governance
-                # overrides (MCP Pro policy/masking) inspect the args.
+                # overrides (the governance layer policy/masking) inspect the args.
                 args = normalize_tool_args(name, args)
                 # No savepoint here (Odoo commits the request cursor on
                 # any non-error HTTP response, JSON-RPC error responses
@@ -324,7 +324,7 @@ class McpController(http.Controller):
                 # tool's own write with its own tightly-scoped savepoint
                 # (models/gateway.py), so a failed tool's half-applied
                 # writes are still discarded, but bookkeeping an override
-                # layers around that call (MCP Pro's audit rows, quota
+                # layers around that call (the governance layer's audit rows, quota
                 # counters) lives outside that savepoint and is not
                 # wiped out by it — a savepoint wrapped around this
                 # whole call would discard that bookkeeping too on every

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-"""A9 MCP sessions: model unit tests + end-to-end endpoint flow.
+"""MCP sessions: model unit tests + end-to-end endpoint flow.
 
 TestSessions covers the `mcp.session` model helpers in isolation
 (_touch create/throttle, action_revoke, _gc_sessions). TestSessionEndpoint

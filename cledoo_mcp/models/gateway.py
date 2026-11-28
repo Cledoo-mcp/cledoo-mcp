@@ -2,9 +2,10 @@
 # Copyright (c) 2026 Cledoo
 """Extension seam between the MCP transport and tool execution.
 
-MCP Pro _inherit's this model and wraps _execute_tool/_list_tools with its
-governance stack (policy engine, masking, audit). The lite implementation
-dispatches straight to the direct-ORM registry.
+models/governance.py _inherit's this model and wraps _execute_tool/
+_list_tools with the governance stack (guardrails, policy engine,
+masking, audit). This base implementation dispatches straight to the
+direct-ORM registry.
 
 Seam contract (the error ABI the controller relies on):
 - `_execute_tool` must raise `UnknownToolError` for a missing tool
@@ -18,10 +19,10 @@ Seam contract (the error ABI the controller relies on):
   request back.
 - `context` carries per-request transport info
   (`session_id`/`remote_addr`/`request_id`) so an override can bind
-  audit entries or confirmation tokens to a session, plus `principal`
+  audit entries to a session, plus `principal`
   ({kind: "apikey"|"oauth", uid, token_id}) so governance overrides can
   bind decisions (audit, quotas, consent scopes) to the actual
-  credential. The lite implementation only uses `principal` to stamp
+  credential. The base implementation only uses `principal` to stamp
   chatter messages (mcp_name); everything else ignores it.
 - `_on_request` observes events that never reach `_execute_tool`
   (auth failures, unknown JSON-RPC methods, internal errors); overrides
@@ -43,11 +44,11 @@ class UnknownToolError(KeyError):
 
 class McpGateway(models.AbstractModel):
     _name = "mcp.gateway"
-    _description = "MCP tool gateway (lite: direct ORM under Odoo ACLs)"
+    _description = "MCP tool gateway (direct ORM under Odoo ACLs)"
 
     def _list_tools(self, uid=None):
         """Tools advertised to the client. `uid` lets an override tailor
-        the list per user/policy; the lite registry is the same for all.
+        the list per user/policy; the base registry is the same for all.
 
         The description is the full docstring (whitespace-collapsed): it
         is the main steering surface for the LLM, so tools.py writes
@@ -107,19 +108,19 @@ class McpGateway(models.AbstractModel):
     def _consent_scope_vals(self, kw):
         """Seam hook: map OAuth consent-form POST fields to extra values
         stored on the authorization code (and copied to its tokens).
-        Lite has no consent scopes; MCP Pro overrides."""
+        Base has no consent scopes; the governance layer overrides."""
         return {}
 
     def _capabilities(self):
         """Initialize capabilities seam: the `capabilities` object sent in
-        the MCP `initialize` response. Lite advertises nothing beyond bare
-        tools/resources; MCP Pro overrides to advertise extensions (e.g.
+        the MCP `initialize` response. Base advertises nothing beyond bare
+        tools/resources; the governance layer overrides to advertise extensions (e.g.
         `experimental["mcp/apps"]`)."""
         return {"tools": {}, "resources": {}}
 
     def _list_resources(self, uid=None):
         """MCP resources advertised to the client (resources/list).
-        Lite serves none; MCP Pro serves ui:// app documents."""
+        Base serves none; the governance layer serves ui:// app documents."""
         return []
 
     def _read_resource(self, uid, uri):
@@ -131,6 +132,6 @@ class McpGateway(models.AbstractModel):
         """Observation hook for seam-bypassing transport events.
 
         `event` in ("auth_failure", "unknown_method", "internal_error",
-        "rate_limited", "tool_error", "unknown_notification"); lite does
+        "rate_limited", "tool_error", "unknown_notification"); base does
         nothing. Overrides must not raise and must not assume an
         authenticated uid (None on auth failures)."""

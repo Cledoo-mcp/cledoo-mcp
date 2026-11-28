@@ -78,7 +78,7 @@ class TestToolErrorsWire(HttpCase):
 @tagged("post_install", "-at_install")
 class TestToolErrorResultMeta(TransactionCase):
     """`_tool_error_result` optionally carries the exception's `_meta`
-    (e.g. Pro's MCP Apps denial-explainer hint). The free tier never sets
+    (e.g. the governance layer's MCP Apps denial-explainer hint). The base never sets
     it, so a plain ToolError must keep producing the exact same wire
     shape it always has -- no `_meta` key at all."""
 

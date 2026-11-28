@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (c) 2026 Cledoo
+"""MCP Apps: self-contained HTML documents served as
+ui:// resources; clients with MCP Apps support render them in-chat.
+Documents receive their data via the MCP Apps postMessage bridge — the
+HTML itself is static and safe to cache."""
+from odoo import models
+from odoo.tools.misc import file_open
+
+APPS = {
+    "ui://cledoo/analytics-snapshot": (
+        "cledoo_mcp/static/apps/analytics_snapshot.html",
+        "MCP analytics snapshot"),
+    "ui://cledoo/denial-explainer": (
+        "cledoo_mcp/static/apps/denial_explainer.html",
+        "Policy denial explainer"),
+}
+
+
+# MCP Apps profile suffix (SEP UI extension): tells a client the
+# text/html body is an MCP Apps document (postMessage bridge), not a
+# plain HTML resource to render/download as-is.
+_UI_MIME = "text/html;profile=mcp-app"
+
+
+class McpGatewayApps(models.AbstractModel):
+    _inherit = "mcp.gateway"
+
+    def _capabilities(self):
+        vals = super()._capabilities()
+        vals.setdefault("experimental", {})["mcp/apps"] = {}
+        return vals
+
+    def _list_resources(self, uid=None):
+        resources = super()._list_resources(uid=uid)
+        resources.extend({
+            "uri": uri, "name": name, "mimeType": _UI_MIME,
+        } for uri, (_path, name) in APPS.items())
+        return resources
+
+    def _read_resource(self, uid, uri):
+        # Deliberately outside the governance pipeline/audit: these ui://
+        # cards are static HTML templates shipped with the module — zero
+        # tenant data (the host injects data client-side via postMessage).
+        doc = super()._read_resource(uid, uri)
+        if doc is not None:
+            return doc
+        entry = APPS.get(uri)
+        if not entry:
+            return None
+        with file_open(entry[0], "r") as handle:
+            return {"uri": uri, "mimeType": _UI_MIME,
+                    "text": handle.read()}
