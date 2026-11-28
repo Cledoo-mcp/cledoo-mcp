@@ -258,7 +258,7 @@
     <div class="col-12">
       <h3 style="margin:0 0 10px;font-size:26px;font-weight:300;color:#1A1C22;">Security model</h3>
       <p style="font-size:15px;line-height:1.6;color:#5C6470;">
-        This module deliberately adds <strong>no policy engine of its own</strong>:
+        Odoo's own permissions are the foundation; the governance layer only ever <strong>restricts further</strong>:
       </p>
       <ul style="font-size:15px;line-height:1.7;color:#5C6470;">
         <li>Every caller is authenticated as a real Odoo user (API key or OAuth token).</li>
@@ -272,19 +272,26 @@
   </div>
 </section>
 
-<!-- Pro cross-reference (no external link - store rules) -->
+<!-- Governance -->
 <section class="oe_container" style="margin-top:40px;">
   <div class="row" style="background-color:#F1EAF1;border-radius:14px;padding:32px 24px;margin-left:0;margin-right:0;">
     <div class="col-12" style="padding:0 16px;">
-      <p style="margin:0 0 12px;"><span style="display:inline-block;background-color:#6F4A79;color:#FFFFFF;font-weight:700;font-size:11px;letter-spacing:1px;padding:5px 13px;border-radius:999px;">OPTIONAL ADD-ON</span></p>
-      <h3 style="margin:0 0 8px;font-size:24px;font-weight:300;color:#4D3354;">Need to govern what the AI can do?</h3>
+      <h3 style="margin:0 0 8px;font-size:24px;font-weight:300;color:#4D3354;">Decide how much the AI may do on its own</h3>
+      <p style="font-size:15px;line-height:1.6;color:#4D3354;margin:0 0 12px;">
+        Odoo rights bound what the AI can <em>reach</em>. The built-in governance
+        layer bounds what it may <em>do</em>, from one setting &mdash; the AI access mode:
+      </p>
+      <ul style="font-size:15px;line-height:1.7;color:#4D3354;margin:0 0 12px;padding-left:20px;">
+        <li><strong>Full access</strong> &mdash; the AI does everything its user can do in Odoo (default).</li>
+        <li><strong>Guardrails</strong> &mdash; the AI cannot message partners or followers, cannot change
+          security settings or automations, and cannot delete records. Add your own guardrail rules.</li>
+        <li><strong>Guardrails, except MCP Superpower users</strong> &mdash; the same, lifted for the few
+          trusted people you name.</li>
+      </ul>
       <p style="font-size:15px;line-height:1.6;color:#4D3354;margin:0;">
-        Cledoo MCP gives the AI <em>access</em>, bounded by each user's Odoo rights.
-        A separate module, <strong>Cledoo MCP Pro</strong>, adds governance over the AI
-        <em>itself</em>: a global read-only kill-switch and per-connection scopes, a full,
-        exportable audit trail, data privacy masking even in exports, per-user allow/deny
-        policies with a dry-run simulator, human-confirmed writes, and an outbound-comms
-        guard. Available on the Odoo Apps Store.
+        Also included: a global read-only switch and per-connection scopes, an exportable
+        audit trail of every AI call, data privacy masking even in exports, allow/deny
+        policies with a dry-run simulator, daily quotas and behavior alerts.
       </p>
     </div>
   </div>
@@ -294,9 +301,8 @@
   <div class="row">
     <div class="col-12">
       <p style="font-size:13px;line-height:1.6;color:#8A909C;">
-        <strong style="color:#5C6470;">Data privacy:</strong> no data collected by default.
-        One opt-in, off-by-default anonymous usage ping (no customer data) &mdash; details in the
-        <a href="https://cledoo.com/privacy" style="color:#0B7C78;">Privacy Policy</a>.
+        <strong style="color:#5C6470;">Data privacy:</strong> the module collects no data
+        and contacts no external service.
         Not installable on Odoo Online (SaaS): custom modules require Odoo.sh or an
         on-premise deployment.
       </p>
@@ -320,7 +326,9 @@
           <li><strong>Max inline size</strong> &mdash; ceiling (MB) for tools that inline a whole file or export into the response.</li>
           <li><strong>Tag MCP chatter messages</strong> &mdash; show the "MCP" badge on messages written by AI clients.</li>
           <li><strong>Connected AI clients</strong> &mdash; review and revoke OAuth-connected agents, view activity and sessions.</li>
-          <li><strong>Anonymous usage statistics</strong> &mdash; opt-in, off by default.</li>
+          <li><strong>AI access mode</strong> &mdash; full access, guardrails, or guardrails except MCP Superpower users.</li>
+          <li><strong>Read-only mode</strong> &mdash; block every write tool for all AI clients at once.</li>
+          <li><strong>Policies, data privacy, quotas, alerts</strong> &mdash; in the MCP menu, with the audit trail of every AI call.</li>
         </ul>
       </div>
     </div>
@@ -368,8 +376,8 @@
         <h4 style="margin:0 0 10px;font-size:16px;font-weight:600;color:#1A1C22;">FAQ</h4>
         <p style="margin:0 0 8px;font-size:14px;color:#5C6470;line-height:1.6;"><strong>Which AI clients work?</strong> Claude.ai and Claude Desktop (OAuth, one click), and any MCP client that speaks streamable HTTP with bearer auth: ChatGPT, GitHub Copilot, Mistral Le Chat, Cursor, custom agents.</p>
         <p style="margin:0 0 8px;font-size:14px;color:#5C6470;line-height:1.6;"><strong>Can the AI see more than the user?</strong> No. Every call runs under the connected user's ACLs, record rules and field rights &mdash; exactly the UI perimeter.</p>
-        <p style="margin:0 0 8px;font-size:14px;color:#5C6470;line-height:1.6;"><strong>How do I restrict what the AI can do?</strong> Connect it as a dedicated Odoo user with tight ACLs. For governance of the AI itself (read-only kill-switch, scopes, audit, masking, confirmed writes), see the separate Cledoo MCP Pro module on the Odoo Apps Store.</p>
-        <p style="margin:0;font-size:14px;color:#5C6470;line-height:1.6;"><strong>Does anything leave my server?</strong> No. The module runs inside your instance; there is no relay. Telemetry is opt-in and off by default.</p>
+        <p style="margin:0 0 8px;font-size:14px;color:#5C6470;line-height:1.6;"><strong>How do I restrict what the AI can do?</strong> Connect it as a dedicated Odoo user with tight ACLs, then pick an AI access mode in Settings &gt; MCP Server: guardrails, a read-only switch, per-connection scopes, policies and masking are all included.</p>
+        <p style="margin:0;font-size:14px;color:#5C6470;line-height:1.6;"><strong>Does anything leave my server?</strong> No. The module runs inside your instance; there is no relay and no telemetry.</p>
       </div>
     </div>
   </div>
@@ -380,11 +388,11 @@
   <div class="row">
     <div class="col-md-6" style="margin-bottom:20px;">
       <div style="background-color:#FFFFFF;border:1px solid #E6E8EE;border-radius:13px;padding:22px;">
-        <h3 style="margin:0 0 8px;font-size:20px;font-weight:400;color:#1A1C22;">Support</h3>
+        <h3 style="margin:0 0 8px;font-size:20px;font-weight:400;color:#1A1C22;">Project status</h3>
         <p style="margin:0;font-size:14px;color:#5C6470;line-height:1.6;">
-          Questions, issues or feature requests:
-          <a href="mailto:support@cledoo.com" style="color:#0B7C78;"><strong>support@cledoo.com</strong></a>.
-          We answer fast, in English or French.
+          This project is no longer actively developed. The module remains free to use,
+          modify and redistribute; the source code and its issue tracker are in the
+          public Cledoo-mcp/cledoo-mcp repository on GitHub.
         </p>
       </div>
     </div>
@@ -406,6 +414,13 @@
     <div class="col-12">
       <h3 style="margin:0 0 12px;font-size:22px;font-weight:300;color:#1A1C22;">Changelog</h3>
       <div style="background-color:#F6F7F9;border:1px solid #E6E8EE;border-radius:13px;padding:22px;">
+        <p style="margin:0 0 6px;font-size:14px;color:#1A1C22;"><strong>2.0.0 (2026-11-28)</strong> &mdash; the governance layer joins the module; everything is LGPL-3.</p>
+        <ul style="margin:0 0 14px;padding-left:18px;font-size:14px;color:#5C6470;line-height:1.7;">
+          <li>AI access mode: full access, guardrails, or guardrails except MCP Superpower users.</li>
+          <li>Read-only switch, per-connection scopes, allow/deny policies with a dry-run simulator.</li>
+          <li>Audit trail with export, data privacy masking, daily quotas, behavior alerts.</li>
+          <li>New MCP menu; the anonymous usage statistics option is removed.</li>
+        </ul>
         <p style="margin:0 0 6px;font-size:14px;color:#1A1C22;"><strong>1.7.0 (2026-07-20)</strong> &mdash; first public release on the Odoo Apps Store.</p>
         <ul style="margin:0;padding-left:18px;font-size:14px;color:#5C6470;line-height:1.7;">
           <li>17 MCP tools (discover, read &amp; analyze, act) running under native Odoo ACLs.</li>

@@ -71,10 +71,11 @@ class TestMcpHttpAuth(HttpCase):
 
     def test_valid_key_tools_list_matches_registry(self):
         from odoo.addons.cledoo_mcp.lib.tools import TOOLS
+        from odoo.addons.cledoo_mcp.models.governance import GOVERNANCE_TOOLS
         r = self._post({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, key=self.key)
         self.assertEqual(r.status_code, 200)
         tools = r.json()["result"]["tools"]
-        self.assertEqual(len(tools), len(TOOLS))
+        self.assertEqual(len(tools), len(TOOLS) + len(GOVERNANCE_TOOLS))
         # MCP 2025-06-18 annotations must reach the wire (trust UI + the
         # consent page derive from them)
         by_name = {t["name"]: t for t in tools}

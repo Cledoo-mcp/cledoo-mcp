@@ -2,8 +2,6 @@
 # Copyright (c) 2026 Cledoo
 from odoo import api, fields, models
 
-from odoo.addons.cledoo_mcp.lib import telemetry
-
 
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
@@ -31,22 +29,52 @@ class ResConfigSettings(models.TransientModel):
         help="Chatter messages created through MCP get a small 'MCP'"
              " badge with the client name, so humans can tell AI-written"
              " notes from human ones.")
-    mcp_telemetry = fields.Boolean(
-        string="Anonymous usage statistics (opt-in)", default=False,
-        config_parameter="cledoo_mcp.telemetry",
-        help="OFF by default — nothing is ever sent unless you enable"
-             " this. When enabled: weekly anonymous ping to PostHog (EU)"
-             " with version numbers and aggregate counters only — never"
-             " your data, model names or hostnames. The exact payload is"
-             " documented in the README (Privacy section) and at"
-             " https://cledoo.com/privacy.")
+    mcp_guard_mode = fields.Selection(
+        [("full", "Full access"),
+         ("guarded", "Guardrails"),
+         ("superpower", "Guardrails, except MCP Superpower users")],
+        string="AI access mode", default="full",
+        config_parameter="cledoo_mcp.guard_mode",
+        help="Full access: an AI connection can do everything its user"
+             " can do in Odoo. Guardrails: an AI connection cannot"
+             " message partners or followers, cannot change security"
+             " settings or automations, and cannot do the writes your"
+             " guardrail policy rules match. The third mode keeps the"
+             " guardrails for everyone except the members of the MCP"
+             " Superpower group.")
+    mcp_superpower_user_ids = fields.Many2many(
+        "res.users", string="MCP Superpower users",
+        help="Their AI connections work without guardrails. Keep it to"
+             " a few trusted people.")
+    mcp_readonly = fields.Boolean(
+        string="MCP read-only mode", default=False,
+        config_parameter="cledoo_mcp.readonly",
+        help="Block every write tool for all AI clients at once — the "
+             "global kill-switch. Per-connection scopes offer finer "
+             "control.")
+    mcp_policy_default_deny = fields.Boolean(
+        string="Policy: deny by default",
+        config_parameter="cledoo_mcp.policy_default_deny",
+        help="When on, an MCP call on a model that no policy rule "
+             "explicitly allows is denied. Build the allow-list with "
+             "dry-run rules and the simulator first.")
+    mcp_audit_retention_days = fields.Integer(
+        string="Audit retention (days)", default=180,
+        config_parameter="cledoo_mcp.audit_retention_days",
+        help="Audit rows older than this are dropped by autovacuum. "
+             "0 keeps everything forever.")
+    mcp_digest_email = fields.Char(
+        string="Monthly digest recipient",
+        config_parameter="cledoo_mcp.digest_email",
+        help="Email address that receives the monthly AI activity report "
+             "(calls, writes, denials, alerts). Empty disables the "
+             "digest.")
     mcp_module_version = fields.Char(
         compute="_compute_mcp_module_version",
         string="MCP module version")
     mcp_endpoint_url = fields.Char(compute="_compute_mcp_endpoint_url")
     mcp_base_url_insecure = fields.Boolean(compute="_compute_mcp_endpoint_url")
     mcp_base_url_unfrozen = fields.Boolean(compute="_compute_mcp_endpoint_url")
-    mcp_pro_url = fields.Char(compute="_compute_mcp_pro_url")
 
     def _compute_mcp_module_version(self):
         """Manifest version of the RUNNING code — the truth the admin
@@ -80,40 +108,41 @@ class ResConfigSettings(models.TransientModel):
             rec.mcp_base_url_insecure = insecure
             rec.mcp_base_url_unfrozen = unfrozen
 
-    @api.depends("mcp_telemetry")
-    def _compute_mcp_pro_url(self):
-        base = "https://cledoo.com/pro"
-        for rec in self:
-            if telemetry.telemetry_enabled(rec.env):
-                rec.mcp_pro_url = "%s?cid=%s" % (
-                    base, telemetry.instance_hash(rec.env))
-            else:
-                rec.mcp_pro_url = base
+    # -- MCP Superpower membership, edited from the settings form -------
 
-    def action_open_mcp_pro_url(self):
-        """Return an ir.actions.act_url action to open the MCP Pro link.
+    @api.model
+    def _mcp_group_field(self):
+        """res.users' direct-groups field: `group_ids` on Odoo 19,
+        `groups_id` on Odoo 18."""
+        return ("group_ids" if "group_ids" in self.env["res.users"]._fields
+                else "groups_id")
 
-        This is necessary because form views forbid owl/QWeb directives in
-        arch XML, so we cannot bind href dynamically. The action carries
-        the computed mcp_pro_url (which includes the anonymous hash if
-        telemetry is enabled) and opens it in a new tab.
-        """
-        return {
-            "type": "ir.actions.act_url",
-            "url": self.mcp_pro_url,
-            "target": "new",
-        }
+    @api.model
+    def _mcp_superpower_users(self):
+        group = self.env.ref("cledoo_mcp.group_superpower")
+        return self.env["res.users"].sudo().search(
+            [(self._mcp_group_field(), "in", group.ids)])
 
-    def _action_open_site(self, path):
-        """act_url to a cledoo.com page in the user's language (the site
-        serves English at / and French under /fr)."""
-        lang = self.env.user.lang or ""
-        prefix = "/fr" if lang.startswith("fr") else ""
-        return {
-            "type": "ir.actions.act_url",
-            "url": "https://cledoo.com%s%s" % (prefix, path),
-            "target": "new",
-        }
+    @api.model
+    def get_values(self):
+        res = super().get_values()
+        res["mcp_superpower_user_ids"] = [
+            (6, 0, self._mcp_superpower_users().ids)]
+        return res
 
-    def action_open_mcp_guide_url(self):
-        return self._action_open_site("/guide")
+    def set_values(self):
+        res = super().set_values()
+        # A Boolean with default=True and config_parameter is stored by
+        # DELETING the parameter when unchecked, and an absent parameter
+        # reads back as the default (True): write the literal instead so
+        # the box can actually be turned off.
+        self.env["ir.config_parameter"].sudo().set_param(
+            "cledoo_mcp.annotate_messages",
+            "True" if self.mcp_annotate_messages else "False")
+        group = self.env.ref("cledoo_mcp.group_superpower")
+        field = self._mcp_group_field()
+        current = self._mcp_superpower_users()
+        wanted = self.mcp_superpower_user_ids.sudo()
+        (wanted - current).write({field: [(4, group.id)]})
+        (current - wanted).write({field: [(3, group.id)]})
+        return res

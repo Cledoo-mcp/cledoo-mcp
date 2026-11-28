@@ -6,12 +6,14 @@ from odoo.tests.common import TransactionCase
 from odoo.addons.cledoo_mcp.lib.tools import TOOLS, ToolAccessError
 from odoo.addons.cledoo_mcp.models.gateway import UnknownToolError
 
+from odoo.addons.cledoo_mcp.models.governance import GOVERNANCE_TOOLS
+
 
 @tagged("post_install", "-at_install")
 class TestGateway(TransactionCase):
     def test_list_tools_shape(self):
         tools = self.env["mcp.gateway"]._list_tools()
-        self.assertEqual(len(tools), len(TOOLS))
+        self.assertEqual(len(tools), len(TOOLS) + len(GOVERNANCE_TOOLS))
         for t in tools:
             self.assertIn("name", t)
             self.assertIn("description", t)
@@ -72,7 +74,7 @@ class TestGateway(TransactionCase):
 
     def test_list_tools_accepts_uid(self):
         tools = self.env["mcp.gateway"]._list_tools(self.env.uid)
-        self.assertEqual(len(tools), len(TOOLS))
+        self.assertEqual(len(tools), len(TOOLS) + len(GOVERNANCE_TOOLS))
 
     def test_governed_failure_propagates_tool_error(self):
         gf = "group_ids" if "group_ids" in self.env["res.users"]._fields else "groups_id"
@@ -83,20 +85,17 @@ class TestGateway(TransactionCase):
             self.env["mcp.gateway"]._execute_tool(
                 u.id, "create_record", {"model": "res.groups", "values": {"name": "x"}})
 
-    def test_resources_seam_defaults(self):
+    def test_resources_serve_only_ui_documents(self):
         gw = self.env["mcp.gateway"]
-        self.assertEqual(gw._list_resources(self.env.uid), [])
+        uris = [r["uri"] for r in gw._list_resources(self.env.uid)]
+        self.assertTrue(uris)
+        self.assertTrue(all(u.startswith("ui://cledoo/") for u in uris))
         self.assertIsNone(gw._read_resource(self.env.uid, "ui://x"))
 
-    def test_capabilities_free_wire_unchanged(self):
-        # Free wire output (the `capabilities` object in the initialize
-        # response) must stay {"tools": {}, "resources": {}} at its core.
-        # On a DB with cledoo_mcp_pro co-installed, `mcp.gateway` is the
-        # Pro-inherited model and its _capabilities() override legitimately
-        # adds an "experimental" key (mcp/apps) -- tolerate that one extra
-        # key rather than asserting byte-for-byte equality, so this test
-        # doesn't flag Pro's own (already-tested) behaviour as a base-wire
-        # regression.
+    def test_capabilities_core_wire(self):
+        # The `capabilities` object of the initialize response keeps its
+        # {"tools": {}, "resources": {}} core; the only extra key is the
+        # "experimental" one advertising MCP Apps.
         caps = self.env["mcp.gateway"]._capabilities()
         self.assertEqual(caps["tools"], {})
         self.assertEqual(caps["resources"], {})

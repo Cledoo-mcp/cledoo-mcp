@@ -66,19 +66,39 @@
                      help="Show a small MCP badge on chatter messages written by AI clients, with the client name on hover.">
               <field name="mcp_annotate_messages"/>
             </setting>
-            <setting string="Anonymous usage statistics (opt-in)"
-                     help="OFF by default — nothing is sent unless you enable this. When enabled: weekly anonymous ping to PostHog (EU), version numbers and aggregate counters only — never your data, model names or hostnames. Exact payload documented in the README and at https://cledoo.com/privacy.">
-              <field name="mcp_telemetry"/>
+          </block>
+          <block title="Security" name="mcp_security_block">
+            <setting string="AI access mode"
+                     help="How much an AI connection may do on its own. Access rights always stay those of the connected Odoo user.">
+              <field name="mcp_guard_mode" widget="radio"/>
+              <div class="text-muted mt8" invisible="mcp_guard_mode == 'full'">
+                With guardrails, an AI connection cannot message partners
+                or followers (internal notes stay possible), cannot change
+                security settings or automations, and cannot do the writes
+                matched by your guardrail rules in MCP &gt; Rules &gt;
+                Policies — deleting records, by default.
+              </div>
+              <div class="mt8" invisible="mcp_guard_mode != 'superpower'">
+                <label for="mcp_superpower_user_ids" string="MCP Superpower users"/>
+                <field name="mcp_superpower_user_ids" widget="many2many_tags"
+                       options="{'no_create': True}"/>
+              </div>
             </setting>
-            <setting string="Guide &amp; use cases"
-                     help="A hands-on getting-started guide and real-world use cases by role — what sales, production, leadership and IT actually ask their AI on Odoo, with ready-to-use prompts.">
-              <button type="object" name="action_open_mcp_guide_url"
-                      class="btn-link" icon="fa-book" string="Read the guide"/>
+            <setting string="Read-only mode"
+                     help="Block every write tool for all AI clients at once — the global kill-switch. Per-connection scopes offer finer control.">
+              <field name="mcp_readonly"/>
             </setting>
-            <setting string="Govern your AI with MCP Pro"
-                     help="Know exactly what the AI did — and decide what it may do. A global read-only kill-switch and per-connection scopes, an exportable audit trail of every AI call, automatic data privacy masking (even in exports), per-user allow/deny policies with a dry-run simulator, human approval for risky writes, and an outbound guard so the AI never emails anyone on its own. One-time purchase, no subscription.">
-              <button type="object" name="action_open_mcp_pro_url"
-                      class="btn btn-primary" string="Discover MCP Pro"/>
+            <setting string="Policy: deny by default"
+                     help="Deny any MCP call on a model no policy rule explicitly allows. Build the allow-list with dry-run rules and the simulator first.">
+              <field name="mcp_policy_default_deny"/>
+            </setting>
+            <setting string="Audit retention"
+                     help="Every AI call is recorded in MCP &gt; Activity. Rows older than this many days are dropped; 0 keeps everything.">
+              <field name="mcp_audit_retention_days" class="oe_inline"/> days
+            </setting>
+            <setting string="Monthly digest recipient"
+                     help="Email that receives the monthly AI activity report. Empty disables the digest.">
+              <field name="mcp_digest_email"/>
             </setting>
           </block>
         </app>

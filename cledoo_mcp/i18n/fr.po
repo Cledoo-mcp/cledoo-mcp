@@ -4,17 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 18.0-20260609\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-05 08:40+0000\n"
-"PO-Revision-Date: 2026-07-05 08:40+0000\n"
+"POT-Creation-Date: 2026-11-28 10:51+0000\n"
+"PO-Revision-Date: 2026-11-28 10:51+0000\n"
 "Last-Translator: Cledoo\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: \n"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
@@ -31,10 +31,10 @@ msgid ""
 "              <i>Settings → General Settings → MCP Server</i>."
 msgstr ""
 ".\n"
-"              L'application agit avec vos droits Odoo — elle ne peut jamais\n"
+"              L'application agit avec vos permissions Odoo — elle ne peut jamais\n"
 "              voir ni modifier plus que vous.\n"
 "              Vous pouvez révoquer cet accès à tout moment dans\n"
-"              <i>Configuration → Paramètres généraux → MCP Server</i>."
+"              <i>Paramètres → Paramètres généraux → Serveur MCP</i>."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
@@ -46,17 +46,55 @@ msgid ""
 "                (Preferences &gt; Account Security &gt; New API Key) sent as\n"
 "                a Bearer token."
 msgstr ""
-"<br/>Apps de chat IA (claude.ai, ChatGPT, Le Chat…) : collez cette\n"
-"                URL comme connecteur personnalisé — connexion et\n"
-"                consentement passent par OAuth, aucune clé à copier.\n"
-"                <br/>Autres clients : authentifiez-vous avec une clé API\n"
-"                Odoo (Préférences &gt; Sécurité du compte &gt; Nouvelle clé\n"
-"                API) envoyée en Bearer token."
+"<br/>Applications de chat IA (claude.ai, ChatGPT, Le Chat…) : collez cette\n"
+"                URL comme connecteur personnalisé — la connexion et le consentement passent par\n"
+"                OAuth, aucune clé à copier.\n"
+"                <br/>Autres clients : authentifiez-vous avec une clé API Odoo\n"
+"                (Préférences &gt; Sécurité du compte &gt; Nouvelle clé API) envoyée comme\n"
+"                jeton Bearer."
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_guard_mode
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "AI access mode"
+msgstr "Mode d'accès de l'IA"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_audit_log
+msgid "AI activity"
+msgstr "Activité de l'IA"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_oauth_tokens
+msgid "AI clients"
+msgstr "Clients IA"
+
+#. module: cledoo_mcp
+#: model:res.groups,comment:cledoo_mcp.group_superpower
+msgid ""
+"AI connections of these users work without the\n"
+"      MCP guardrails when the AI access mode is \"Guardrails, except MCP\n"
+"      Superpower users\". Keep it to a few trusted people."
+msgstr ""
+"Les connexions IA de ces utilisateurs fonctionnent sans les\n"
+"      garde-fous MCP quand le mode d'accès de l'IA est « Garde-fous, sauf\n"
+"      utilisateurs MCP Superpower ». À réserver à quelques personnes de confiance."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__kind__apikey
 #: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_endpoint_activity__kind__apikey
 msgid "API key"
 msgstr "Clé API"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_res_users_apikeys_mcp
+msgid "API key MCP scopes"
+msgstr "Portées MCP des clés API"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_apikeys
+msgid "API keys"
+msgstr "Clés API"
 
 #. module: cledoo_mcp
 #: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_oauth_token__kind__access
@@ -64,15 +102,114 @@ msgid "Access"
 msgstr "Accès"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent_scopes
+msgid "Access level"
+msgstr "Niveau d'accès"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_behavior_alert_view_list
+msgid "Acknowledge"
+msgstr "Acquitter"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_alert__state__ack
+msgid "Acknowledged"
+msgstr "Acquitté"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__action
+msgid "Action"
+msgstr "Action"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__active
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__active
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__active
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__active
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_activity
+msgid "Activity"
+msgstr "Activité"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__alert_id
+msgid "Alert"
+msgstr "Alerte"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__action__suspend
+msgid "Alert + suspend principal"
+msgstr "Alerter + suspendre le principal"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_behavior_rule
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_behavior_rules
+msgid "Alert detectors"
+msgstr "Détecteurs d'alerte"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__action__alert
+msgid "Alert only"
+msgstr "Alerter uniquement"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_behavior_alert
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_alerts
+msgid "Alerts"
+msgstr "Alertes"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__verdict__allow
+msgid "Allow"
+msgstr "Autoriser"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy__verdict
+msgid ""
+"Allow / Deny apply to every AI connection. Guardrail blocks the writes it "
+"matches only while guardrails are on, and never for MCP Superpower users."
+msgstr "Autoriser / Refuser s'appliquent à toutes les connexions IA. Garde-fou ne bloque les écritures concernées que lorsque les garde-fous sont actifs, et jamais pour les utilisateurs MCP Superpower."
+
+#. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
 msgid "Allow access"
 msgstr "Autoriser l'accès"
 
 #. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_telemetry
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__operation__any
+msgid "Any"
+msgstr "Tous"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__apikey_id
+msgid "Apikey"
+msgstr "Clé API"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__arg_fields
+msgid "Arg Fields"
+msgstr "Champs des arguments"
+
+#. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Anonymous usage statistics (opt-in)"
-msgstr "Statistiques d'utilisation anonymes (opt-in)"
+msgid "Audit retention"
+msgstr "Rétention d'audit"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_audit_retention_days
+msgid "Audit retention (days)"
+msgstr "Rétention de l'audit (jours)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_audit_retention_days
+msgid ""
+"Audit rows older than this are dropped by autovacuum. 0 keeps everything "
+"forever."
+msgstr "Les lignes d'audit plus anciennes sont supprimées par le nettoyage automatique. 0 conserve tout indéfiniment."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
@@ -80,9 +217,69 @@ msgid "Authorize access"
 msgstr "Autoriser l'accès"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_readonly
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"Block every write tool for all AI clients at once — the global kill-switch. "
+"Per-connection scopes offer finer control."
+msgstr "Bloque tous les outils d'écriture pour tous les clients IA d'un coup — l'interrupteur général. Les périmètres par connexion offrent un contrôle plus fin."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_export__format__csv
+msgid "CSV"
+msgstr "CSV"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__call_count
 msgid "Call Count"
 msgstr "Nombre d'appels"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy_simulate__hit_ids
+msgid ""
+"Calls the selected rule wins (first match by sequence). Field-level rules "
+"(fields_deny on an Allow verdict) are counted as model matches — stored rows"
+" keep no values."
+msgstr "Appels remportés par la règle sélectionnée (première correspondance par séquence). Les règles au niveau des champs (fields_deny sur un verdict Autoriser) sont comptées comme des correspondances de modèle — les lignes stockées ne conservent aucune valeur."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy_simulate__would_block
+msgid ""
+"Calls whose first-matching rule has verdict Deny, plus unmatched calls when "
+"global default-deny is on."
+msgstr "Appels dont la première règle correspondante a le verdict Refuser, plus les appels sans correspondance lorsque le refus par défaut est activé."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_behavior_rule__threshold
+msgid ""
+"Calls within the window that trip the detector. For off_hours: any activity "
+"between 22:00 and 06:00 UTC counts once the count passes this."
+msgstr "Nombre d'appels dans la fenêtre qui déclenche le détecteur. Pour off_hours : toute activité entre 22 h 00 et 06 h 00 UTC compte dès que ce nombre est dépassé."
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"Ceiling (MB) for tools that inline a whole file/export into the response: "
+"read_resource, export_records, print_report. Larger payloads are refused "
+"instead of loading them into memory."
+msgstr "Plafond (Mo) pour les outils qui intègrent un fichier ou un export entier dans la réponse : read_resource, export_records, print_report. Les contenus plus volumineux sont refusés au lieu d'être chargés en mémoire."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_max_inline_mb
+msgid ""
+"Ceiling for tools that inline a whole payload into the response "
+"(read_resource attachments/binaries, export_records files, print_report "
+"documents). Requests over this size are refused instead of loading the "
+"payload into memory — a guard against OOM and blown LLM context. Default 5 "
+"MB."
+msgstr "Plafond pour les outils qui intègrent un contenu entier dans la réponse (pièces jointes et binaires de read_resource, fichiers d'export_records, documents de print_report). Les demandes au-delà de cette taille sont refusées au lieu de charger le contenu en mémoire — une protection contre la saturation mémoire et le débordement du contexte du LLM. 5 Mo par défaut."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_annotate_messages
+msgid ""
+"Chatter messages created through MCP get a small 'MCP' badge with the client"
+" name, so humans can tell AI-written notes from human ones."
+msgstr "Les messages du chatter créés via MCP reçoivent un petit badge « MCP » avec le nom du client, pour distinguer les notes écrites par l'IA de celles des humains."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__client_id
@@ -98,6 +295,17 @@ msgid "Client Name"
 msgstr "Nom du client"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_export_view_form
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+msgid "Close"
+msgstr "Fermer"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__code
+msgid "Code"
+msgstr "Code"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__code_challenge
 msgid "Code Challenge"
 msgstr "Code challenge"
@@ -106,6 +314,33 @@ msgstr "Code challenge"
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__code_hash
 msgid "Code Hash"
 msgstr "Empreinte du code"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy__fields_deny
+msgid ""
+"Comma-separated field names. Writes touching one of them are denied; reads "
+"get the field stripped from results. Nested x2many create/update commands "
+"(e.g. child_ids: [(0, 0, {...})] or (1, id, {...})) are inspected "
+"recursively, so a denied field written through a nested command on a related"
+" record is caught too. Known limitation: image/binary variant fields are "
+"distinct fields — denying `image_1920` does not also cover `image_128`, "
+"`image_256`, etc., each variant must be listed explicitly."
+msgstr "Noms de champs séparés par des virgules. Les écritures qui touchent l'un d'eux sont refusées ; en lecture, le champ est retiré des résultats. Les commandes x2many imbriquées de création/mise à jour (par ex. child_ids: [(0, 0, {...})] ou (1, id, {...})) sont inspectées récursivement : un champ refusé écrit via une commande imbriquée sur un enregistrement lié est donc détecté aussi. Limite connue : les variantes d'un champ image/binaire sont des champs distincts — refuser `image_1920` ne couvre pas `image_128`, `image_256`, etc. ; chaque variante doit être listée explicitement."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_oauth_code__scope_models
+msgid ""
+"Comma-separated model names this grant is limited to. Empty = every model "
+"the user's ACLs allow."
+msgstr "Noms de modèles, séparés par des virgules, auxquels cette autorisation est limitée. Vide = tous les modèles permis par les droits de l'utilisateur."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_auth_totp_device__mcp_models
+#: model:ir.model.fields,help:cledoo_mcp.field_res_users_apikeys__mcp_models
+msgid ""
+"Comma-separated model names this key is limited to on /mcp. Empty = every "
+"model the user's ACLs allow."
+msgstr "Noms de modèles, séparés par des virgules, auxquels cette clé est limitée sur /mcp. Vide = tous les modèles permis par les droits de l'utilisateur."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
@@ -118,6 +353,11 @@ msgid "Config Settings"
 msgstr "Paramètres de configuration"
 
 #. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: cledoo_mcp
 #: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_oauth_token
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_oauth_token_list
@@ -125,53 +365,189 @@ msgid "Connected AI clients"
 msgstr "Clients IA connectés"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_behavior_alert_view_list
+msgid "Connection suspended"
+msgstr "Connexion suspendue"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_connections
+msgid "Connections"
+msgstr "Connexions"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__count
+msgid "Count"
+msgstr "Nombre"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__create_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__create_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__create_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__create_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__daily_calls
+msgid "Daily Calls"
+msgstr "Appels quotidiens"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__daily_writes
+msgid "Daily Writes"
+msgstr "Écritures quotidiennes"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_mask_rule
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_mask
+msgid "Data privacy"
+msgstr "Confidentialité des données"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__date_from
+msgid "Date From"
+msgstr "Date de début"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__date_to
+msgid "Date To"
+msgstr "Date de fin"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Day"
+msgstr "Jour"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__days
+msgid "Days"
+msgstr "Jours"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__operation__unlink
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__operation__unlink
+msgid "Delete"
+msgstr "Supprimer"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__outcome__denied
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Denied"
+msgstr "Refusé"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__verdict__deny
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
 msgid "Deny"
 msgstr "Refuser"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Discover MCP Pro"
-msgstr "Découvrir MCP Pro"
+msgid ""
+"Deny any MCP call on a model no policy rule explicitly allows. Build the "
+"allow-list with dry-run rules and the simulator first."
+msgstr "Refuse tout appel MCP sur un modèle qu'aucune règle n'autorise explicitement. Construisez d'abord la liste d'autorisations avec des règles en simulation et le simulateur."
 
 #. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_message__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__display_name
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_gateway__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__display_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__display_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__display_name
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_telemetry__display_name
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__mode__dry_run
+msgid "Dry run"
+msgstr "Simulation"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy__mode
+msgid ""
+"Dry run: the rule is evaluated and logged in the audit trail (would-deny) "
+"but never blocks. Promote to Enforce once the simulator shows no false "
+"positives."
+msgstr "Simulation : la règle est évaluée et consignée dans la piste d'audit (refus théorique) mais ne bloque jamais. Passez-la en Appliquer une fois que le simulateur ne montre plus de faux positifs."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_audit_log__would_deny_rule_id
+msgid "Dry-run rule that WOULD have denied this call."
+msgstr "Règle de simulation qui AURAIT refusé cet appel."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__duration_ms
+msgid "Duration Ms"
+msgstr "Durée (ms)"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid "Edit catalog"
 msgstr "Modifier le catalogue"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mail_thread
+msgid "Email Thread"
+msgstr "Fil de discussion e-mail"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_digest_email
+msgid ""
+"Email address that receives the monthly AI activity report (calls, writes, "
+"denials, alerts). Empty disables the digest."
+msgstr "Adresse e-mail qui reçoit le rapport mensuel d'activité de l'IA (appels, écritures, refus, alertes). Vide désactive le rapport."
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "Assistant de rédaction d'e-mail"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"Email that receives the monthly AI activity report. Empty disables the "
+"digest."
+msgstr "E-mail qui reçoit le rapport mensuel d'activité de l'IA. Vide désactive le rapport."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_enabled
@@ -185,9 +561,32 @@ msgid "Endpoint:"
 msgstr "Endpoint :"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__mode__enforce
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_view_list
+msgid "Enforce"
+msgstr "Appliquer"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__outcome__error
+msgid "Error"
+msgstr "Erreur"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__error_count
 msgid "Error Count"
 msgstr "Nombre d'erreurs"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Errors"
+msgstr "Erreurs"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"Every AI call is recorded in MCP > Activity. Rows older than this many days "
+"are dropped; 0 keeps everything."
+msgstr "Chaque appel de l'IA est enregistré dans MCP > Activité. Les lignes plus anciennes que ce nombre de jours sont supprimées ; 0 conserve tout."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__expires_at
@@ -196,15 +595,33 @@ msgid "Expires At"
 msgstr "Expire le"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_export_view_form
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_list
+msgid "Export"
+msgstr "Exporter"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_audit_export
+msgid "Export MCP audit trail"
+msgstr "Exporter le journal d'audit MCP"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_audit_export
+msgid "Export audit trail"
+msgstr "Exporter le journal d'audit"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__kind__export_spike
+msgid "Export volume spike"
+msgstr "Pic de volume d'export"
+
+#. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid ""
 "Expose the /mcp endpoint for AI agents (Claude, MCP clients). Clients "
 "authenticate via OAuth 2.1 (built in) or a standard Odoo API key; access "
 "rights are your Odoo ACLs."
-msgstr ""
-"Expose le endpoint /mcp pour les agents IA (Claude, clients MCP). Les "
-"clients s'authentifient via OAuth 2.1 (intégré) ou une clé API Odoo standard"
-" ; les droits d'accès sont vos ACL Odoo."
+msgstr "Expose le point d'accès /mcp aux agents IA (Claude, clients MCP). Les clients s'authentifient via OAuth 2.1 (intégré) ou une clé API Odoo standard ; les droits d'accès sont ceux de vos ACL Odoo."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__featured
@@ -212,6 +629,7 @@ msgid "Featured"
 msgstr "Mis en avant"
 
 #. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_model_profile
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_model_profile_list
 msgid "Featured models"
@@ -225,20 +643,111 @@ msgstr "Modèles mis en avant (catalogue IA)"
 #. module: cledoo_mcp
 #: model:ir.model.fields,help:cledoo_mcp.field_mcp_model_profile__featured
 msgid "Featured models are what list_models returns by default."
-msgstr ""
-"Les modèles mis en avant sont ceux que list_models renvoie par défaut."
+msgstr "Les modèles mis en avant sont ceux que list_models renvoie par défaut."
 
 #. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_message__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__field_name
+msgid "Field Name"
+msgstr "Nom du champ"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__fields_deny
+msgid "Fields Deny"
+msgstr "Champs refusés"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__file
+msgid "File"
+msgstr "Fichier"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__filename
+msgid "Filename"
+msgstr "Nom du fichier"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__format
+msgid "Format"
+msgstr "Format"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__res_config_settings__mcp_guard_mode__full
+msgid "Full access"
+msgstr "Accès complet"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent_scopes
+msgid "Full access (within my Odoo permissions)"
+msgstr "Accès complet (dans la limite de mes permissions Odoo)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_guard_mode
+msgid ""
+"Full access: an AI connection can do everything its user can do in Odoo. "
+"Guardrails: an AI connection cannot message partners or followers, cannot "
+"change security settings or automations, and cannot do the writes your "
+"guardrail policy rules match. The third mode keeps the guardrails for "
+"everyone except the members of the MCP Superpower group."
+msgstr "Accès complet : une connexion IA peut faire tout ce que son utilisateur peut faire dans Odoo. Garde-fous : une connexion IA ne peut pas écrire aux partenaires ni aux abonnés, ne peut pas modifier les réglages de sécurité ni les automatisations, et ne peut pas effectuer les écritures visées par vos règles de garde-fou. Le troisième mode conserve les garde-fous pour tout le monde sauf les membres du groupe MCP Superpower."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy__model_pattern
+msgid "Glob on the model: \"res.partner\", \"hr.*\", \"*\"."
+msgstr "Motif sur le modèle : « res.partner », « hr.* », « * »."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy__principal_pattern
+msgid "Glob on the principal key: \"token:12\", \"apikey:*\", \"*\"."
+msgstr "Motif sur la clé du principal : « token:12 », « apikey:* », « * »."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__verdict__guard
+msgid "Guardrail (block AI writes)"
+msgstr "Garde-fou (bloque les écritures de l'IA)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__res_config_settings__mcp_guard_mode__guarded
+msgid "Guardrails"
+msgstr "Garde-fous"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__res_config_settings__mcp_guard_mode__superpower
+msgid "Guardrails, except MCP Superpower users"
+msgstr "Garde-fous, sauf utilisateurs MCP Superpower"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_mask_rule__strategy__hash
+msgid "Hash (stable pseudonym)"
+msgstr "Empreinte (pseudonyme stable)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__hit_ids
+msgid "Hit"
+msgstr "Correspondance"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"How much an AI connection may do on its own. Access rights always stay those"
+" of the connected Odoo user."
+msgstr "Ce qu'une connexion IA peut faire de sa propre initiative. Les droits d'accès restent toujours ceux de l'utilisateur Odoo connecté."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__id
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_gateway__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__id
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__id
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_telemetry__id
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
@@ -248,27 +757,57 @@ msgid "If you allow, this application will be able to:"
 msgstr "Si vous autorisez, cette application pourra :"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_export__format__jsonl
+msgid "JSONL"
+msgstr "JSONL"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__kind
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__kind
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__kind
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__kind
 msgid "Kind"
 msgstr "Type"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__last_activity
+msgid "Last Activity"
+msgstr "Dernière activité"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__write_uid
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__write_uid
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_export__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_client__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__write_date
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__write_date
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
@@ -279,9 +818,31 @@ msgid "Last Used At"
 msgstr "Dernière utilisation"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_behavior_alert_view_list
+msgid "Lift suspension"
+msgstr "Lever la suspension"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_oauth_token_list
+msgid "Limited to models"
+msgstr "Limité aux modèles"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__llm_hint
 msgid "Llm Hint"
 msgstr "Indice LLM"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "MB"
+msgstr "Mo"
+
+#. module: cledoo_mcp
+#. odoo-javascript
+#: code:addons/cledoo_mcp/static/src/core/message_patch.xml:0
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_root
+msgid "MCP"
+msgstr "MCP"
 
 #. module: cledoo_mcp
 #: model:ir.model,name:cledoo_mcp.model_mcp_oauth_token
@@ -299,14 +860,40 @@ msgid "MCP OAuth client (dynamically registered)"
 msgstr "Client OAuth MCP (enregistré dynamiquement)"
 
 #. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Govern your AI with MCP Pro"
-msgstr "Gouvernez votre IA avec MCP Pro"
+#: model:ir.model,name:cledoo_mcp.model_mcp_mask_rule
+msgid "MCP PII masking rule"
+msgstr "Règle de masquage des données personnelles MCP"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_policy
+msgid "MCP Policies"
+msgstr "Politiques MCP"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_quota
+msgid "MCP Quotas"
+msgstr "Quotas MCP"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid "MCP Server"
 msgstr "Serveur MCP"
+
+#. module: cledoo_mcp
+#: model:res.groups,name:cledoo_mcp.group_superpower
+msgid "MCP Superpower"
+msgstr "MCP Superpower"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_superpower_user_ids
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "MCP Superpower users"
+msgstr "Utilisateurs MCP Superpower"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_policy
+msgid "MCP access policy rule"
+msgstr "Règle de politique d'accès MCP"
 
 #. module: cledoo_mcp
 #: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_endpoint_activity
@@ -315,9 +902,35 @@ msgid "MCP activity"
 msgstr "Activité MCP"
 
 #. module: cledoo_mcp
-#: model:ir.model,name:cledoo_mcp.model_mcp_telemetry
-msgid "MCP anonymous telemetry (opt-in in Settings > MCP Server)"
-msgstr "Télémétrie anonyme MCP (opt-in dans Configuration > MCP Server)"
+#: model:ir.model,name:cledoo_mcp.model_mcp_audit_log
+msgid "MCP audit trail"
+msgstr "Journal d'audit MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_behavior_alert
+msgid "MCP behavior alert"
+msgstr "Alerte de comportement MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_mail__mcp_name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_message__mcp_name
+msgid "MCP client"
+msgstr "Client MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_quota
+msgid "MCP daily quota"
+msgstr "Quota quotidien MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_behavior_rule
+msgid "MCP dangerous-behavior detector"
+msgstr "Détecteur de comportement dangereux MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_session
+msgid "MCP endpoint session"
+msgstr "Session du endpoint MCP"
 
 #. module: cledoo_mcp
 #: model:ir.model,name:cledoo_mcp.model_mcp_endpoint_activity
@@ -330,19 +943,87 @@ msgid "MCP featured model (LLM catalog entry)"
 msgstr "Modèle MCP mis en avant (entrée du catalogue LLM)"
 
 #. module: cledoo_mcp
-#: model:ir.model,name:cledoo_mcp.model_mcp_gateway
-msgid "MCP tool gateway (lite: direct ORM under Odoo ACLs)"
-msgstr "Passerelle d'outils MCP (lite : ORM direct sous ACL Odoo)"
+#: model:ir.model.fields,field_description:cledoo_mcp.field_auth_totp_device__mcp_models
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_users_apikeys__mcp_models
+msgid "MCP models"
+msgstr "Modèles MCP"
 
 #. module: cledoo_mcp
-#: model:ir.actions.server,name:cledoo_mcp.ir_cron_mcp_telemetry_ir_actions_server
-msgid "MCP: anonymous telemetry ping (weekly, opt-in)"
-msgstr "MCP : ping de télémétrie anonyme (hebdomadaire, opt-in)"
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_module_version
+msgid "MCP module version"
+msgstr "Version du module MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_principal_suspension
+msgid "MCP principal suspension (kill-switch)"
+msgstr "Suspension de principal MCP (coupe-circuit)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_auth_totp_device__mcp_readonly
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_users_apikeys__mcp_readonly
+msgid "MCP read-only"
+msgstr "MCP lecture seule"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_readonly
+msgid "MCP read-only mode"
+msgstr "Mode lecture seule MCP"
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_session
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_session_list
+msgid "MCP sessions"
+msgstr "Sessions MCP"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_gateway
+msgid "MCP tool gateway (direct ORM under Odoo ACLs)"
+msgstr "Passerelle d'outils MCP (ORM direct sous les ACL Odoo)"
+
+#. module: cledoo_mcp
+#: model:ir.actions.server,name:cledoo_mcp.ir_cron_behavior_scan_ir_actions_server
+msgid "MCP: behavior radar scan"
+msgstr "MCP : analyse du radar comportemental"
+
+#. module: cledoo_mcp
+#: model:ir.actions.server,name:cledoo_mcp.ir_cron_mcp_session_gc_ir_actions_server
+msgid "MCP: garbage-collect idle sessions (daily)"
+msgstr "MCP : purge des sessions inactives (quotidien)"
+
+#. module: cledoo_mcp
+#: model:ir.actions.server,name:cledoo_mcp.ir_cron_digest_ir_actions_server
+msgid "MCP: monthly activity digest"
+msgstr "MCP : rapport d'activité mensuel"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid "Manage connections"
 msgstr "Gérer les connexions"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__kind__mass_read
+msgid "Mass read / scraping"
+msgstr "Lecture de masse / extraction"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_quota__daily_calls
+msgid "Max MCP calls per UTC day. 0 = unlimited."
+msgstr "Nombre max. d'appels MCP par jour UTC. 0 = illimité."
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Max inline size"
+msgstr "Taille max en ligne"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_max_inline_mb
+msgid "Max inline size (MB)"
+msgstr "Taille max en ligne (Mo)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_quota__daily_writes
+msgid "Max write/delete calls per UTC day. 0 = unlimited."
+msgstr "Nombre max. d'appels d'écriture/suppression par jour UTC. 0 = illimité."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_base_url_insecure
@@ -360,23 +1041,79 @@ msgid "Mcp Endpoint Url"
 msgstr "URL du endpoint MCP"
 
 #. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mail_message
+msgid "Message"
+msgstr "Message"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__mode
+msgid "Mode"
+msgstr "Mode"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__model
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Model"
+msgstr "Modèle"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__model_name
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__model_name
 msgid "Model Name"
 msgstr "Nom du modèle"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__model_pattern
+msgid "Model Pattern"
+msgstr "Motif de modèle"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_digest_email
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Monthly digest recipient"
+msgstr "Destinataire de la synthèse mensuelle"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__name
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_audit_log__arg_fields
+msgid ""
+"Names of the argument keys / requested fields — never values (the audit log "
+"must not itself leak data)."
+msgstr "Noms des clés d'arguments / des champs demandés — jamais les valeurs (le journal d'audit ne doit pas lui-même divulguer de données)."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_alert__state__new
+msgid "New"
+msgstr "Nouveau"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__kind__oauth
 #: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_endpoint_activity__kind__oauth
 msgid "OAuth"
 msgstr "OAuth"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__outcome__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__kind__off_hours
+msgid "Off-hours activity"
+msgstr "Activité hors horaires"
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,help:cledoo_mcp.field_mcp_model_profile__llm_hint
 msgid ""
 "One line telling the AI what this model stores, e.g. 'Sales orders and "
 "quotations'."
-msgstr ""
-"Une ligne indiquant à l'IA ce que ce modèle stocke, ex. « Commandes et devis"
-" de vente »."
+msgstr "Une ligne qui indique à l'IA ce que contient ce modèle, par ex. « Commandes et devis »."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,help:cledoo_mcp.field_mcp_oauth_client__redirect_uris
@@ -384,18 +1121,38 @@ msgid "One redirect URI per line."
 msgstr "Une URI de redirection par ligne."
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__operation
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__operation
+msgid "Operation"
+msgstr "Opération"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__outcome
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Outcome"
+msgstr "Résultat"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mail_mail
+msgid "Outgoing Mails"
+msgstr "E-mails sortants"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__pair_id
 msgid "Pair"
 msgstr "Paire"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_mask_rule__strategy__partial
+msgid "Partial (ab***)"
+msgstr "Partiel (ab***)"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid ""
 "Per-connection request budget on /mcp (requests per minute, 0 disables). "
 "Approximate across workers."
-msgstr ""
-"Budget de requêtes par connexion sur /mcp (requêtes par minute, 0 pour "
-"désactiver). Approximatif entre workers."
+msgstr "Budget de requêtes par connexion sur /mcp (requêtes par minute, 0 désactive). Approximatif entre workers."
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_rate_limit
@@ -403,34 +1160,53 @@ msgid ""
 "Per-connection request budget on /mcp. 0 disables the limiter. Approximate "
 "across workers; put a hard limit on your reverse proxy if you need a "
 "guarantee."
-msgstr ""
-"Budget de requêtes par connexion sur /mcp. 0 désactive le limiteur. "
-"Approximatif entre workers ; placez une limite dure sur votre reverse proxy "
-"si vous avez besoin d'une garantie."
+msgstr "Budget de requêtes par connexion sur /mcp. 0 désactive le limiteur. Approximatif entre workers ; placez une limite stricte sur votre reverse proxy si vous avez besoin d'une garantie."
 
 #. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_policy
+msgid "Policies"
+msgstr "Politiques"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__policy_id
+msgid "Policy"
+msgstr "Politique"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__policy_rule_id
+msgid "Policy Rule"
+msgstr "Règle de politique"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_policy_default_deny
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid ""
-"Know exactly what the AI did — and decide what it may do. A global read-only"
-" kill-switch and per-connection scopes, an exportable audit trail of every "
-"AI call, automatic data privacy masking (even in exports), per-user "
-"allow/deny policies with a dry-run simulator, human approval for risky "
-"writes, and an outbound guard so the AI never emails anyone on its own. One-"
-"time purchase, no subscription."
-msgstr ""
-"Sachez exactement ce que l'IA a fait — et décidez ce qu'elle a le droit de "
-"faire. Un coupe-circuit lecture seule global et des périmètres par "
-"connexion, un journal d'audit exportable de chaque appel IA, le masquage "
-"automatique des données personnelles (même à l'export), des politiques "
-"allow/deny par utilisateur avec simulateur, la validation humaine des "
-"écritures sensibles, et un garde-fou sortant pour que l'IA n'envoie jamais "
-"d'e-mail de son propre chef. Achat unique, sans abonnement."
+msgid "Policy: deny by default"
+msgstr "Politique : refus par défaut"
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__principal
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__principal
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
 msgid "Principal"
 msgstr "Principal"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__principal_key
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__principal_key
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__principal_key
+msgid "Principal Key"
+msgstr "Clé du principal"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__principal_pattern
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_quota__principal_pattern
+msgid "Principal Pattern"
+msgstr "Motif de principal"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_quota
+msgid "Quotas"
+msgstr "Quotas"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
@@ -441,6 +1217,38 @@ msgstr "Limite de débit"
 #: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_rate_limit
 msgid "Rate limit (requests/minute)"
 msgstr "Limite de débit (requêtes/minute)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__operation__read
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__operation__read
+msgid "Read"
+msgstr "Lecture"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent_scopes
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_oauth_token_list
+msgid "Read-only"
+msgstr "Lecture seule"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Read-only mode"
+msgstr "Mode lecture seule"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_principal_suspension__reason
+msgid "Reason"
+msgstr "Motif"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_audit_log__res_ids
+msgid "Record ids touched, comma-separated."
+msgstr "Identifiants d'enregistrements concernés, séparés par des virgules."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_mask_rule__strategy__redact
+msgid "Redact (***)"
+msgstr "Occulter (***)"
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__redirect_uri
@@ -456,6 +1264,26 @@ msgstr "URI de redirection"
 #: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_oauth_token__kind__refresh
 msgid "Refresh"
 msgstr "Rafraîchissement"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__remote_addr
+msgid "Remote Addr"
+msgstr "Adresse distante"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__remote_addr
+msgid "Remote address"
+msgstr "Adresse distante"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_behavior_rule__kind__denial_probing
+msgid "Repeated denials (probing)"
+msgstr "Refus répétés (sondage)"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__res_ids
+msgid "Res"
+msgstr "Res"
 
 #. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__resource
@@ -480,9 +1308,73 @@ msgid "Revoked"
 msgstr "Révoqué"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__rule_id
+msgid "Rule"
+msgstr "Règle"
+
+#. module: cledoo_mcp
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_rules
+msgid "Rules"
+msgstr "Règles"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mail_scheduled_message
+msgid "Scheduled Message"
+msgstr "Message programmé"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__scope_models
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__scope_models
+msgid "Scope Models"
+msgstr "Modèles de la portée"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__scope_readonly
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__scope_readonly
+msgid "Scope Readonly"
+msgstr "Portée en lecture seule"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Security"
+msgstr "Sécurité"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_model_profile__sequence
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__sequence
 msgid "Sequence"
 msgstr "Séquence"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__session_id
+msgid "Session"
+msgstr "Session"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__name
+msgid "Session ID"
+msgstr "ID de session"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mail_mail__mcp_name
+#: model:ir.model.fields,help:cledoo_mcp.field_mail_message__mcp_name
+msgid ""
+"Set when this message was created through the MCP endpoint; holds the AI "
+"client name (OAuth) or the user login (API key)."
+msgstr "Renseigné lorsque ce message a été créé via le point d'accès MCP ; contient le nom du client IA (OAuth) ou l'identifiant de l'utilisateur (clé API)."
+
+#. module: cledoo_mcp
+#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_settings
+#: model:ir.ui.menu,name:cledoo_mcp.menu_mcp_settings
+msgid "Settings"
+msgstr "Paramètres"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid ""
+"Show a small MCP badge on chatter messages written by AI clients, with the "
+"client name on hover."
+msgstr "Affiche un petit badge MCP sur les messages du chatter écrits par des clients IA, avec le nom du client au survol."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
@@ -490,22 +1382,83 @@ msgid "Signed in as"
 msgstr "Connecté en tant que"
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_view_list
+msgid "Simulate"
+msgstr "Simuler"
+
+#. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_mcp_policy_simulate
+msgid "Simulate an MCP policy rule against the audit log"
+msgstr "Simuler une règle de politique MCP sur le journal d'audit"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__state
+msgid "State"
+msgstr "État"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_mask_rule__strategy
+msgid "Strategy"
+msgstr "Stratégie"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_behavior_alert_view_list
+msgid "Suspend connection"
+msgstr "Suspendre la connexion"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__suspended
+msgid "Suspended"
+msgstr "Suspendue"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_alert__suspension_ids
+msgid "Suspension"
+msgstr "Suspension"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_annotate_messages
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Tag MCP chatter messages"
+msgstr "Marquer les messages de chatter MCP"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,help:cledoo_mcp.field_mcp_model_profile__model_name
 msgid ""
 "Technical model name (e.g. sale.order). Entries for modules that are not "
 "installed are ignored at runtime."
-msgstr ""
-"Nom technique du modèle (ex. sale.order). Les entrées de modules non "
-"installés sont ignorées à l'exécution."
+msgstr "Nom technique du modèle (par ex. sale.order). Les entrées de modules non installés sont ignorées à l'exécution."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid ""
 "The curated model catalog the AI sees first — edit it to match your "
 "business."
-msgstr ""
-"Le catalogue de modèles que l'IA voit en premier — adaptez-le à votre "
-"activité."
+msgstr "Le catalogue de modèles sélectionnés que l'IA voit en premier — adaptez-le à votre activité."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_superpower_user_ids
+msgid ""
+"Their AI connections work without guardrails. Keep it to a few trusted "
+"people."
+msgstr "Leurs connexions IA fonctionnent sans garde-fous. À réserver à quelques personnes de confiance."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_behavior_alert__suspended
+msgid "This connection is currently blocked for every MCP tool."
+msgstr "Cette connexion est actuellement bloquée pour tous les outils MCP."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_auth_totp_device__mcp_readonly
+#: model:ir.model.fields,help:cledoo_mcp.field_res_users_apikeys__mcp_readonly
+msgid "This key may only call read tools on /mcp."
+msgstr "Cette clé ne peut appeler que des outils de lecture sur /mcp."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__threshold
+msgid "Threshold"
+msgstr "Seuil"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
@@ -514,11 +1467,12 @@ msgid ""
 "                <b>True</b> so admin logins cannot rewrite your public URL and\n"
 "                break the OAuth discovery metadata."
 msgstr ""
-"Astuce : définissez le paramètre système <b>web.base.url.freeze</b> à\n"
-"                <b>True</b> afin que les connexions administrateur ne puissent pas réécrire\n"
-"                votre URL publique et casser les métadonnées de découverte OAuth."
+"Conseil : passez le paramètre système <b>web.base.url.freeze</b> à\n"
+"                <b>True</b> pour que les connexions d'administrateurs ne puissent pas réécrire votre URL publique et\n"
+"                casser les métadonnées de découverte OAuth."
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__token_id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__token_id
 msgid "Token"
 msgstr "Jeton"
@@ -529,11 +1483,32 @@ msgid "Token Hash"
 msgstr "Empreinte du jeton"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__tool
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Tool"
+msgstr "Outil"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__total_calls
+msgid "Total Calls"
+msgstr "Total des appels"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+msgid ""
+"Under the current rules (first match wins, simulated as if\n"
+"            enforced):"
+msgstr ""
+"Avec les règles actuelles (la première correspondance l'emporte, simulées comme si elles étaient\n"
+"            appliquées) :"
+
+#. module: cledoo_mcp
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__used
 msgid "Used"
 msgstr "Utilisé"
 
 #. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__user_id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_endpoint_activity__user_id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_code__user_id
 #: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_oauth_token__user_id
@@ -542,38 +1517,94 @@ msgid "User"
 msgstr "Utilisateur"
 
 #. module: cledoo_mcp
+#: model:ir.model,name:cledoo_mcp.model_res_users_apikeys
+msgid "Users API Keys"
+msgstr "Clés API des utilisateurs"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy__verdict
+msgid "Verdict"
+msgstr "Verdict"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "Version"
+msgstr "Version"
+
+#. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid "View activity"
 msgstr "Voir l'activité"
 
 #. module: cledoo_mcp
-#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_telemetry
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+msgid "View calls this rule wins"
+msgstr "Voir les appels que cette règle gagne"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "View sessions"
+msgstr "Voir les sessions"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_policy_default_deny
 msgid ""
-"OFF by default — nothing is ever sent unless you enable this. When enabled: "
-"weekly anonymous ping to PostHog (EU) with version numbers and aggregate "
-"counters only — never your data, model names or hostnames. The exact payload"
-" is documented in the README (Privacy section) and at "
-"https://cledoo.com/privacy."
-msgstr ""
-"Désactivé par défaut — rien n'est jamais envoyé tant que vous ne l'activez "
-"pas. Une fois activé : ping anonyme hebdomadaire vers PostHog (UE) avec "
-"numéros de version et compteurs agrégés uniquement — jamais vos données, "
-"noms de modèles ni noms d'hôtes. Le contenu exact est documenté dans le "
-"README (section Privacy) et sur https://cledoo.com/privacy."
+"When on, an MCP call on a model that no policy rule explicitly allows is "
+"denied. Build the allow-list with dry-run rules and the simulator first."
+msgstr "Lorsque cette option est active, un appel MCP sur un modèle qu'aucune règle n'autorise explicitement est refusé. Construisez d'abord la liste d'autorisations avec des règles en simulation et le simulateur."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_behavior_rule__window_minutes
+msgid "Window Minutes"
+msgstr "Fenêtre (minutes)"
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
 msgid ""
-"OFF by default — nothing is sent unless you enable this. When enabled: "
-"weekly anonymous ping to PostHog (EU), version numbers and aggregate "
-"counters only — never your data, model names or hostnames. Exact payload "
-"documented in the README and at https://cledoo.com/privacy."
+"With guardrails, an AI connection cannot message partners\n"
+"                or followers (internal notes stay possible), cannot change\n"
+"                security settings or automations, and cannot do the writes\n"
+"                matched by your guardrail rules in MCP &gt; Rules &gt;\n"
+"                Policies — deleting records, by default."
 msgstr ""
-"Désactivé par défaut — rien n'est envoyé tant que vous ne l'activez pas. Une"
-" fois activé : ping anonyme hebdomadaire vers PostHog (UE), numéros de "
-"version et compteurs agrégés uniquement — jamais vos données, noms de "
-"modèles ni noms d'hôtes. Contenu exact documenté dans le README et sur "
-"https://cledoo.com/privacy."
+"Avec les garde-fous, une connexion IA ne peut pas écrire aux partenaires\n"
+"                ni aux abonnés (les notes internes restent possibles), ne peut pas modifier\n"
+"                les réglages de sécurité ni les automatisations, et ne peut pas effectuer les écritures\n"
+"                visées par vos règles de garde-fou dans MCP &gt; Règles &gt;\n"
+"                Politiques — la suppression d'enregistrements, par défaut."
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__would_block
+msgid "Would Block"
+msgstr "Bloquerait"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_audit_log__would_deny_rule_id
+msgid "Would Deny Rule"
+msgstr "Règle qui aurait refusé"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_policy_simulate__would_guard
+msgid "Would Guard"
+msgstr "Arrêtés par un garde-fou"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_audit_log__operation__write
+#: model:ir.model.fields.selection,name:cledoo_mcp.selection__mcp_policy__operation__write
+msgid "Write"
+msgstr "Écriture"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_audit_log_view_search
+msgid "Writes"
+msgstr "Écritures"
+
+#. module: cledoo_mcp
+#: model:ir.model.fields,help:cledoo_mcp.field_mcp_policy_simulate__would_guard
+msgid ""
+"Writes whose first-matching rule is a guardrail — blocked while guardrails "
+"are on, except for MCP Superpower users."
+msgstr "Écritures dont la première règle correspondante est un garde-fou — bloquées tant que les garde-fous sont actifs, sauf pour les utilisateurs MCP Superpower."
 
 #. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
@@ -597,171 +1628,32 @@ msgid "after your decision."
 msgstr "après votre décision."
 
 #. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+msgid "days"
+msgstr "jours"
+
+#. module: cledoo_mcp
 #: model_terms:ir.ui.view,arch_db:cledoo_mcp.oauth_consent
 msgid "is requesting access to your Odoo account."
 msgstr "demande l'accès à votre compte Odoo."
 
 #. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+msgid "of"
+msgstr "sur"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
+msgid "recorded calls would be blocked,"
+msgstr "appels enregistrés seraient bloqués,"
+
+#. module: cledoo_mcp
+#: model_terms:ir.ui.view,arch_db:cledoo_mcp.mcp_policy_simulate_view_form
 msgid ""
-"A hands-on getting-started guide and real-world use cases by role — what "
-"sales, production, leadership and IT actually ask their AI on Odoo, with "
-"ready-to-use prompts."
+"stopped by a guardrail. \"View calls\" lists the calls the\n"
+"            selected rule wins. (Field-level rules count model matches —\n"
+"            stored rows keep no values.)"
 msgstr ""
-"Un guide de prise en main concret et des cas d'usage réels par métier — ce "
-"que le commerce, la production, la direction et l'IT demandent vraiment à "
-"leur IA sur Odoo, avec des prompts prêts à l'emploi."
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Guide & use cases"
-msgstr "Guide & cas d'usage"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Read the guide"
-msgstr "Lire le guide"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid ""
-"Ceiling (MB) for tools that inline a whole file/export into the response: "
-"read_resource, export_records, print_report. Larger payloads are refused "
-"instead of loading them into memory."
-msgstr ""
-"Plafond (Mo) pour les outils qui incluent un fichier/export entier dans la "
-"réponse : read_resource, export_records, print_report. Les contenus plus "
-"volumineux sont refusés plutôt que chargés en mémoire."
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_max_inline_mb
-msgid ""
-"Ceiling for tools that inline a whole payload into the response "
-"(read_resource attachments/binaries, export_records files, print_report "
-"documents). Requests over this size are refused instead of loading the "
-"payload into memory — a guard against OOM and blown LLM context. Default 5 "
-"MB."
-msgstr ""
-"Plafond pour les outils qui incluent un contenu entier dans la réponse "
-"(pièces jointes/binaires de read_resource, fichiers d'export_records, "
-"documents de print_report). Les requêtes au-delà de cette taille sont "
-"refusées plutôt que chargées en mémoire — une protection contre les OOM et "
-"la saturation du contexte du LLM. 5 Mo par défaut."
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,help:cledoo_mcp.field_res_config_settings__mcp_annotate_messages
-msgid ""
-"Chatter messages created through MCP get a small 'MCP' badge with the client"
-" name, so humans can tell AI-written notes from human ones."
-msgstr ""
-"Les messages de chatter créés via MCP reçoivent un petit badge « MCP » avec "
-"le nom du client, pour distinguer les notes écrites par l'IA de celles des "
-"humains."
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__last_activity
-msgid "Last Activity"
-msgstr "Dernière activité"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "MB"
-msgstr "Mo"
-
-#. module: cledoo_mcp
-#. odoo-javascript
-#: code:addons/cledoo_mcp/static/src/core/message_patch.xml:0
-msgid "MCP"
-msgstr "MCP"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_mail__mcp_name
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mail_message__mcp_name
-msgid "MCP client"
-msgstr "Client MCP"
-
-#. module: cledoo_mcp
-#: model:ir.model,name:cledoo_mcp.model_mcp_session
-msgid "MCP endpoint session"
-msgstr "Session du endpoint MCP"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_module_version
-msgid "MCP module version"
-msgstr "Version du module MCP"
-
-#. module: cledoo_mcp
-#: model:ir.actions.act_window,name:cledoo_mcp.action_mcp_session
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.view_mcp_session_list
-msgid "MCP sessions"
-msgstr "Sessions MCP"
-
-#. module: cledoo_mcp
-#: model:ir.actions.server,name:cledoo_mcp.ir_cron_mcp_session_gc_ir_actions_server
-msgid "MCP: garbage-collect idle sessions (daily)"
-msgstr "MCP : purge des sessions inactives (quotidien)"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Max inline size"
-msgstr "Taille max en ligne"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_max_inline_mb
-msgid "Max inline size (MB)"
-msgstr "Taille max en ligne (Mo)"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_pro_url
-msgid "Mcp Pro Url"
-msgstr "URL MCP Pro"
-
-#. module: cledoo_mcp
-#: model:ir.model,name:cledoo_mcp.model_mail_message
-msgid "Message"
-msgstr "Message"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__remote_addr
-msgid "Remote address"
-msgstr "Adresse distante"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_mcp_session__name
-msgid "Session ID"
-msgstr "ID de session"
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,help:cledoo_mcp.field_mail_mail__mcp_name
-#: model:ir.model.fields,help:cledoo_mcp.field_mail_message__mcp_name
-msgid ""
-"Set when this message was created through the MCP endpoint; holds the AI "
-"client name (OAuth) or the user login (API key)."
-msgstr ""
-"Renseigné quand ce message a été créé via le endpoint MCP ; contient le nom "
-"du client IA (OAuth) ou le login de l'utilisateur (clé API)."
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid ""
-"Show a small MCP badge on chatter messages written by AI clients, with the "
-"client name on hover."
-msgstr ""
-"Affiche un petit badge MCP sur les messages de chatter écrits par des "
-"clients IA, avec le nom du client au survol."
-
-#. module: cledoo_mcp
-#: model:ir.model.fields,field_description:cledoo_mcp.field_res_config_settings__mcp_annotate_messages
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Tag MCP chatter messages"
-msgstr "Marquer les messages de chatter MCP"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "Version"
-msgstr "Version"
-
-#. module: cledoo_mcp
-#: model_terms:ir.ui.view,arch_db:cledoo_mcp.res_config_settings_view_form_mcp
-msgid "View sessions"
-msgstr "Voir les sessions"
+"arrêtés par un garde-fou. « Voir les appels » liste les appels que\n"
+"            la règle sélectionnée remporte. (Les règles au niveau des champs comptent les correspondances de modèle —\n"
+"            les lignes stockées ne conservent aucune valeur.)"

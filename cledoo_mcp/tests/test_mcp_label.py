@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-"""A8 MCP label: write-tool calls carry the principal in the seam context;
+"""MCP label: write-tool calls carry the principal in the seam context;
 mail.message rows created inside them are stamped with the client name so
 the chatter badge can render it."""
 from datetime import timedelta

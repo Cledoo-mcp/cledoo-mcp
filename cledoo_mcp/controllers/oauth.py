@@ -43,9 +43,11 @@ def _client_ip():
     boundary. The real anti-abuse guards on /register are the hard
     per-row caps and the dormant-client GC; this throttle just keeps a
     dumb loop from filling the table."""
-    fwd = request.httprequest.headers.get("X-Forwarded-For")
-    if fwd:
-        return fwd.split(",")[0].strip()
+    from odoo.tools import config
+    if not config.get("proxy_mode"):
+        fwd = request.httprequest.headers.get("X-Forwarded-For")
+        if fwd:
+            return fwd.split(",")[0].strip()
     return request.httprequest.remote_addr
 
 
@@ -80,7 +82,14 @@ def _json(body, status=200, no_store=False):
 def _redirect_uri_allowed(uri):
     if not uri or not isinstance(uri, str) or len(uri) > MAX_REDIRECT_URI_LEN:
         return False
+    # No whitespace or control character (URIs are stored newline-joined:
+    # an embedded newline would smuggle extra, unvalidated URIs) and no
+    # userinfo ("https://claude.ai@evil.example/" shows a trusted name).
+    if any(c.isspace() or ord(c) < 0x20 for c in uri):
+        return False
     parts = urlsplit(uri)
+    if parts.username is not None or parts.password is not None:
+        return False
     if parts.scheme == "https":
         return True
     return parts.scheme == "http" and parts.hostname in ("localhost", "127.0.0.1")
@@ -153,6 +162,8 @@ class McpOAuthController(http.Controller):
             body = json.loads(request.httprequest.get_data() or b"{}")
         except ValueError:
             return _json({"error": "invalid_client_metadata"}, status=400)
+        if not isinstance(body, dict):
+            return _json({"error": "invalid_client_metadata"}, status=400)
         uris = body.get("redirect_uris") or []
         if not isinstance(uris, list) or not uris or len(uris) > MAX_REDIRECT_URIS:
             return _json({"error": "invalid_redirect_uri"}, status=400)
@@ -180,7 +191,7 @@ class McpOAuthController(http.Controller):
         # Internal users only: portal/public users can hold API keys, but
         # letting a portal customer wire an autonomous agent into the
         # database is a decision the admin should make deliberately (it is
-        # a consent-scope feature in MCP Pro), not a silent default.
+        # a consent-scope feature in the governance layer), not a silent default.
         if not request.env.user._is_internal():
             return _json({"error": "access_denied",
                           "error_description":

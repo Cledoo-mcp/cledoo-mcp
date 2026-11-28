@@ -20,7 +20,7 @@ class TestDirectOrmTools(TransactionCase):
                          cls.env.ref("base.group_partner_manager").id])],
         })
         cls.partner = cls.env["res.partner"].create(
-            {"name": "Lite Co", "email": "lite@ex.test"})
+            {"name": "Base Co", "email": "base@ex.test"})
 
     def call(self, name, **kw):
         fn, _schema, _annotations = T.TOOLS[name]
@@ -36,8 +36,8 @@ class TestDirectOrmTools(TransactionCase):
 
     def test_search_read_roundtrip_with_acl_user(self):
         res = self.call("search_records", model="res.partner",
-                        domain=[["name", "=", "Lite Co"]], fields=["name", "email"])
-        self.assertEqual(res["records"][0]["email"], "lite@ex.test")  # NO masking in lite
+                        domain=[["name", "=", "Base Co"]], fields=["name", "email"])
+        self.assertEqual(res["records"][0]["email"], "base@ex.test")  # no mask rule: clear value
 
     def test_search_limit_clamped_to_500(self):
         # explicit fields: this test asserts the clamp; fields=None would drag
@@ -48,13 +48,13 @@ class TestDirectOrmTools(TransactionCase):
 
     def test_crud_roundtrip(self):
         created = self.call("create_record", model="res.partner",
-                            values={"name": "Lite CRUD"})
+                            values={"name": "Base CRUD"})
         rid = created["id"]
         self.call("update_record", model="res.partner", record_id=rid,
-                  values={"name": "Lite CRUD v2"})
+                  values={"name": "Base CRUD v2"})
         got = self.call("get_record", model="res.partner", record_id=rid,
                         fields=["name"])
-        self.assertEqual(got["record"]["name"], "Lite CRUD v2")
+        self.assertEqual(got["record"]["name"], "Base CRUD v2")
         self.call("delete_record", model="res.partner", record_id=rid)
         self.assertEqual(self.call("count_records", model="res.partner",
                                    domain=[["id", "=", rid]])["count"], 0)

@@ -3,7 +3,6 @@
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
-from odoo.addons.cledoo_mcp.lib import telemetry
 
 
 @tagged("post_install", "-at_install")
@@ -50,47 +49,6 @@ class TestMcpSettings(TransactionCase):
         s = self.env["res.config.settings"].create({})
         self.assertFalse(s.mcp_base_url_insecure)
 
-    def test_mcp_pro_url_includes_hash_when_telemetry_enabled(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "cledoo_mcp.telemetry", "True")
-        s = self.env["res.config.settings"].create({})
-        expected_hash = telemetry.instance_hash(self.env)
-        self.assertEqual(
-            s.mcp_pro_url, "https://cledoo.com/pro?cid=%s" % expected_hash)
-
-    def test_mcp_pro_url_omits_hash_when_telemetry_disabled(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "cledoo_mcp.telemetry", "False")
-        s = self.env["res.config.settings"].create({})
-        self.assertEqual(s.mcp_pro_url, "https://cledoo.com/pro")
-
-    def test_settings_view_uses_action_button_not_static_link(self):
-        view = self.env.ref("cledoo_mcp.res_config_settings_view_form_mcp")
-        arch = view.arch
-        self.assertIn('name="action_open_mcp_pro_url"', arch)
-        self.assertNotIn('href="https://cledoo.com"', arch)
-
-    def test_action_open_guide_follows_user_lang(self):
-        s = self.env["res.config.settings"].with_context(lang="en_US").create({})
-        self.env.user.lang = "en_US"
-        self.assertEqual(s.action_open_mcp_guide_url()["url"],
-                         "https://cledoo.com/guide")
-        fr = self.env["res.lang"]._activate_lang("fr_FR")
-        if fr:
-            self.env.user.lang = "fr_FR"
-            self.assertEqual(s.action_open_mcp_guide_url()["url"],
-                             "https://cledoo.com/fr/guide")
-
-    def test_action_open_mcp_pro_url_returns_act_url(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "cledoo_mcp.telemetry", "True")
-        s = self.env["res.config.settings"].create({})
-        action = s.action_open_mcp_pro_url()
-        self.assertEqual(action["type"], "ir.actions.act_url")
-        self.assertEqual(action["target"], "new")
-        self.assertEqual(action["url"], s.mcp_pro_url)
-
-
 @tagged("post_install", "-at_install")
 class TestModuleVersionInSettings(TransactionCase):
     def test_settings_expose_running_module_version(self):
@@ -107,3 +65,15 @@ class TestModuleVersionInSettings(TransactionCase):
         arch = self.env.ref(
             "cledoo_mcp.res_config_settings_view_form_mcp").arch_db
         self.assertIn("mcp_module_version", arch)
+
+
+@tagged("post_install", "-at_install")
+class TestAnnotateToggle(TransactionCase):
+    def test_chatter_badge_can_be_turned_off(self):
+        s = self.env["res.config.settings"].create(
+            {"mcp_annotate_messages": False})
+        s.execute()
+        self.assertEqual(self.env["ir.config_parameter"].sudo().get_param(
+            "cledoo_mcp.annotate_messages"), "False")
+        again = self.env["res.config.settings"].create({})
+        self.assertFalse(again.mcp_annotate_messages)

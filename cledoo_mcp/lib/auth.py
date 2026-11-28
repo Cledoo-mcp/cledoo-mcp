@@ -7,8 +7,7 @@ No custom token storage: the bearer IS a standard Odoo API key
 constant-time-compares keys itself; we only map key -> uid and refuse
 inactive users.
 
-Call shape (pinned by spike, identical on Odoo 18 and Odoo 19 -- see
-docs/superpowers/lite-wiring-notes.md for the exact source lines):
+Call shape (identical on Odoo 18 and Odoo 19):
 
     res.users.apikeys._check_credentials(*, scope, key) -> uid | False
 

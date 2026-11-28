@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-"""Additive seam hooks for MCP Pro: consent scope_vals pass-through and
-apikey identity in bearer details. Lite behavior must be unchanged."""
+"""Additive seam hooks for the governance layer: consent scope_vals pass-through and
+apikey identity in bearer details. Base behavior must be unchanged."""
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -10,9 +10,10 @@ from odoo.addons.cledoo_mcp.lib.auth import resolve_bearer_details
 
 @tagged("post_install", "-at_install")
 class TestSeamScopeHooks(TransactionCase):
-    def test_gateway_consent_scope_vals_default_empty(self):
+    def test_gateway_consent_scope_vals_default_full(self):
         self.assertEqual(
-            self.env["mcp.gateway"]._consent_scope_vals({"scope": "x"}), {})
+            self.env["mcp.gateway"]._consent_scope_vals({"scope": "x"}),
+            {"scope_readonly": False, "scope_models": False})
 
     def test_code_scope_vals_default_empty(self):
         raw = self.env["mcp.oauth.code"]._issue(
@@ -24,7 +25,7 @@ class TestSeamScopeHooks(TransactionCase):
 
     def test_issue_accepts_scope_vals_kwarg(self):
         # unknown-column scope_vals would crash create(); empty dict is
-        # the lite contract — the kwarg must exist and default to None
+        # the base contract — the kwarg must exist and default to None
         self.env["mcp.oauth.code"]._issue(
             "client-a", self.env.uid, "https://x/cb", "chal", None,
             scope_vals={})

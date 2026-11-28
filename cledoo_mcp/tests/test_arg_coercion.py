@@ -87,7 +87,7 @@ class TestNormalizeToolArgs(TransactionCase):
 class TestCoercionOverHttp(HttpCase):
     """The exact failing call from live claude.ai sessions, end to end
     through the /mcp transport (the ingress where coercion must happen so
-    governance overrides — MCP Pro's policy pipeline — see clean args)."""
+    governance overrides — the governance layer's policy pipeline — see clean args)."""
 
     @classmethod
     def setUpClass(cls):

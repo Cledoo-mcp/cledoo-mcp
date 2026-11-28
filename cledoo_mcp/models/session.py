@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-"""Optional stateful MCP sessions for the /mcp endpoint (A9).
+"""Optional stateful MCP sessions for the /mcp endpoint.
 
 One row per `Mcp-Session-Id` handed out on `initialize`. Sessions give
 the admin visibility ("who is connected right now?") and a kill switch
@@ -64,6 +64,15 @@ class McpSession(models.Model):
 
     @api.model
     def _gc_sessions(self):
-        """Drop sessions idle for more than 24h (daily cron)."""
+        """Drop sessions idle for more than 24h, and the temporary
+        download files (exports, reports) older than a day (daily cron).
+        Those files sit behind an unauthenticated tokenized URL: they
+        must not pile up forever."""
         cutoff = fields.Datetime.now() - timedelta(hours=SESSION_TTL_HOURS)
         self.sudo().search([("last_activity", "<", cutoff)]).unlink()
+        from odoo.addons.cledoo_mcp.lib.tools import TEMP_DOWNLOAD
+        self.env["ir.attachment"].sudo().search([
+            ("description", "=", TEMP_DOWNLOAD),
+            ("res_model", "=", False), ("res_field", "=", False),
+            ("create_date", "<", fields.Datetime.now() - timedelta(days=1)),
+        ]).unlink()

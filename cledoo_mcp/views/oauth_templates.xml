@@ -64,7 +64,7 @@
     </t>
   </template>
 
-  <!-- Named seam: MCP Pro inherits this to add scope pickers (read-only /
+  <!-- Named seam: the governance layer inherits this to add scope pickers (read-only /
        selected models) without touching the consent page layout. -->
   <template id="oauth_consent_permissions" name="MCP OAuth Consent Permissions">
     <div class="border rounded p-3 mb-4 bg-light">

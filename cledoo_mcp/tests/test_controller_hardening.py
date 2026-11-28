@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-"""HTTP-level coverage of the review-hardening fixes: transactional
+"""HTTP-level coverage of the transport hardening: transactional
 integrity on failed tools, non-dict payload handling, and invalid_params
 isError mapping for invalid tool arguments."""
 import datetime

@@ -9,8 +9,8 @@ adapts `_check_credentials`'s uid-or-False return into `uid | None` and
 adds the inactive-user refusal that `_check_credentials` does not perform
 on its own (it only validates the key, not the user's `active` flag).
 
-The key literal argument shapes below are spike-pinned in
-docs/superpowers/lite-wiring-notes.md against both Odoo 18 and Odoo 19
+The key literal argument shapes below were checked
+against both Odoo 18 and Odoo 19
 container sources (`res.users.apikeys._generate` /
 `._check_credentials`), confirmed identical across both versions.
 """

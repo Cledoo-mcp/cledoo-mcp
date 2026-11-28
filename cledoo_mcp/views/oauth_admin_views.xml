@@ -10,6 +10,8 @@
         <field name="user_id"/>
         <field name="expires_at"/>
         <field name="revoked"/>
+        <field name="scope_readonly" string="Read-only"/>
+        <field name="scope_models" string="Limited to models" optional="show"/>
         <button name="action_revoke" type="object" string="Revoke"
                 icon="fa-ban" invisible="revoked"/>
       </list>

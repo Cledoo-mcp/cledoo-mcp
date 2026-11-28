@@ -4,8 +4,8 @@
 
 One row per connected principal (an OAuth token or an API-key user) with
 last_used_at / call_count / error_count. This is deliberately NOT an
-audit trail: no per-call rows, no payloads, no tool names — the audit
-product is MCP Pro. These counters answer the free-tier admin questions
+audit trail: no per-call rows, no payloads, no tool names — the audit trail
+lives in mcp.audit.log. These counters answer the quick admin questions
 ("is this agent still used?", "is something erroring?") and feed the
 Connected AI clients view."""
 from datetime import timedelta
