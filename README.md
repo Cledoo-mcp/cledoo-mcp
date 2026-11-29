@@ -5,11 +5,6 @@
 [![Odoo 19](https://img.shields.io/badge/Odoo-19.0-875A7B.svg)](../../tree/19.0)
 [![MCP](https://img.shields.io/badge/protocol-MCP-black.svg)](https://modelcontextprotocol.io)
 
-> **Project status: no longer actively developed.** Version 2.0.0 is the
-> final planned release: it folds the former paid add-on into this module and
-> puts everything under the LGPL-3. The module stays free to use, modify and
-> redistribute. Issues and pull requests may go unanswered — fork freely.
-
 Turn your Odoo instance into a native **MCP (Model Context Protocol)** server.
 Install one module, flip one switch, and your AI assistant — **Claude,
 ChatGPT, GitHub Copilot, Mistral's Le Chat, Cursor, or any MCP client** —
