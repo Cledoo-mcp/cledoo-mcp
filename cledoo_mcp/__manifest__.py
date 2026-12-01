@@ -36,9 +36,6 @@ simulator, daily quotas and behavior alerts.
 Data privacy: the module collects no data and contacts no external
 service.
 
-This project is no longer actively developed. It remains free to use,
-modify and redistribute under the LGPL-3.
-
 Not installable on Odoo Online (SaaS): custom modules require Odoo.sh or an
 on-premise deployment.
 """,
