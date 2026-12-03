@@ -42,7 +42,9 @@ on-premise deployment.
     "category": "AI",
     "author": "Cledoo",
     "maintainer": "Cledoo",
-    "website": "https://github.com/Cledoo-mcp/cledoo-mcp",
+    # Shown on the Apps Store page and in Apps inside each instance; the UTM
+    # lets cledoo.com count visits that come from the module.
+    "website": "https://cledoo.com/?utm_source=odoo_module&utm_medium=manifest",
     "license": "LGPL-3",
     "price": 0.0,
     "currency": "EUR",
