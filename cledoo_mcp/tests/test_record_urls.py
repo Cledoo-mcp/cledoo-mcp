@@ -8,6 +8,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib import tools as T
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
@@ -15,7 +16,7 @@ class TestRecordUrls(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "web.base.url", "https://erp.example.com")
 
     def call(self, name, **kw):

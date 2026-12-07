@@ -7,6 +7,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import ToolAccessError
+from ..lib.params import get_param, set_param
 
 
 @tagged("post_install", "-at_install")
@@ -17,7 +18,7 @@ class TestReadonlyMode(TransactionCase):
         self.gw = self.env["mcp.gateway"]
 
     def set_ro(self, value):
-        self.icp.set_param("cledoo_mcp.readonly", "True" if value else "False")
+        set_param(self.icp, "cledoo_mcp.readonly", "True" if value else "False")
 
     def test_write_tool_blocked_when_on(self):
         self.set_ro(True)
@@ -41,7 +42,7 @@ class TestReadonlyMode(TransactionCase):
         self.assertTrue(res["id"])
 
     def test_default_is_off(self):
-        self.icp.set_param("cledoo_mcp.readonly", False)
+        set_param(self.icp, "cledoo_mcp.readonly", False)
         res = self.gw._execute_tool(self.env.uid, "create_record",
                                     {"model": "res.partner",
                                      "values": {"name": "Default Co"}})
@@ -63,5 +64,5 @@ class TestReadonlyMode(TransactionCase):
     def test_settings_field_roundtrip(self):
         s = self.env["res.config.settings"].create({"mcp_readonly": True})
         s.execute()
-        self.assertEqual(self.icp.get_param("cledoo_mcp.readonly"), "True")
+        self.assertEqual(get_param(self.icp, "cledoo_mcp.readonly"), "True")
 

@@ -4,12 +4,13 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.params import is_enabled
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
 class TestIsEnabled(TransactionCase):
     def _set(self, val):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", val)
 
     def test_truthy_spellings(self):

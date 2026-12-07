@@ -22,6 +22,8 @@ from odoo.exceptions import AccessError, MissingError, UserError, ValidationErro
 from odoo.tools.mimetypes import guess_mimetype
 
 from odoo.addons.cledoo_mcp.lib.sanitize import sanitize_error_message
+from .binary import raw_bytes, read_bytes, read_size
+from .params import get_param
 
 _logger = logging.getLogger(__name__)
 MAX_LIMIT = 500
@@ -217,7 +219,7 @@ def _mask_binaries(m, rows, requested):
             val = row.get(n)
             if val:
                 row[n] = {"__binary__": True,
-                          "size_bytes": len(val) * 3 // 4}
+                          "size_bytes": read_size(val)}
 
 
 @_run
@@ -258,11 +260,19 @@ def list_models(env, uid, pattern=None, all=False):
         # closure to all_group_ids; 18 stores the closure in groups_id.
         groups = (user.all_group_ids if "all_group_ids" in user._fields
                   else user.groups_id)
-        rows = env["ir.model.access"].sudo().search_read(
-            ["&", ("perm_read", "=", True),
-             "|", ("group_id", "=", False),
-             ("group_id", "in", groups.ids)],
-            ["model_id"])
+        if "ir.model.access" in env:
+            rows = env["ir.model.access"].sudo().search_read(
+                ["&", ("perm_read", "=", True),
+                 "|", ("group_id", "=", False),
+                 ("group_id", "in", groups.ids)],
+                ["model_id"])
+        else:
+            # Odoo 20 merged ir.model.access and ir.rule into ir.access:
+            # a record with a group grants its operations ("crud" letters).
+            rows = env["ir.access"].sudo().search_read(
+                [("operation", "like", "r"),
+                 ("group_id", "in", groups.ids)],
+                ["model_id"])
         domain.append(("id", "in", [r["model_id"][0] for r in rows]))
     out = [{"model": im.model, "name": im.name}
            for im in env["ir.model"].sudo().search(domain, order="model")
@@ -718,8 +728,7 @@ def _record_url(env, model, rec_id):
     """Clickable back-office URL (Odoo 18/19 /odoo/<model>/<id> scheme).
     Returned by create/get/update so the LLM can hand the user a link
     instead of hunting through ir.actions / ir.ui.menu."""
-    base = (env["ir.config_parameter"].sudo()
-            .get_param("web.base.url") or "").rstrip("/")
+    base = (get_param(env["ir.config_parameter"].sudo(), "web.base.url") or "").rstrip("/")
     return "%s/odoo/%s/%d" % (base, model, rec_id)
 
 
@@ -770,7 +779,7 @@ def _file_payload(env, uid, filename, mimetype, content, inline,
         "mimetype": mimetype,
         "description": TEMP_DOWNLOAD})
     token = att.generate_access_token()[0]
-    base = env["ir.config_parameter"].sudo().get_param("web.base.url") or ""
+    base = get_param(env["ir.config_parameter"].sudo(), "web.base.url") or ""
     return {"filename": filename, "mimetype": mimetype,
             "size_bytes": len(content),
             "download_url": "%s/web/content/%d?access_token=%s&download=true"
@@ -831,7 +840,7 @@ def read_resource(env, uid, uri, company_id=None):
         # memory, so checking size only afterwards lets a huge attachment
         # OOM the worker before we ever refuse it.
         _reject_if_too_large(env, att.file_size or 0)
-        data = att.raw or b""
+        data = raw_bytes(att.raw)
         mimetype = att.mimetype or "application/octet-stream"
         name = att.name or ""
     elif parts[0] == "record" and len(parts) == 4:
@@ -854,7 +863,7 @@ def read_resource(env, uid, uri, company_id=None):
         if not value:
             raise ToolUserError(
                 "Field %s.%s is empty on record %s" % (model, field_name, rec_id))
-        data = base64.b64decode(value)
+        data = read_bytes(value)
         mimetype = guess_mimetype(data)
         name = "%s-%s-%s" % (model, rec_id, field_name)
     else:

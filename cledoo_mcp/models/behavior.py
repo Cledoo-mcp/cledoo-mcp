@@ -11,6 +11,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.fields import Datetime
+from ..lib.params import get_param
 
 _logger = logging.getLogger(__name__)
 
@@ -127,7 +128,7 @@ class McpBehaviorRule(models.Model):
 
     @api.model
     def _cron_digest(self):
-        email = self.env["ir.config_parameter"].sudo().get_param(
+        email = get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.digest_email")
         if not email:
             return

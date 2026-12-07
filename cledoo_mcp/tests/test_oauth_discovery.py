@@ -4,13 +4,14 @@ import json
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
 class TestOAuthDiscovery(HttpCase):
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("cledoo_mcp.enabled", "True")
+        set_param(self.env["ir.config_parameter"].sudo(), "cledoo_mcp.enabled", "True")
         self.env.flush_all()
         # the register endpoint is IP-throttled and buckets are process-
         # global: without a reset, register calls accumulate across tests
@@ -48,7 +49,7 @@ class TestOAuthDiscovery(HttpCase):
         self.assertEqual(body["token_endpoint_auth_method"], "none")
 
     def test_disabled_returns_404(self):
-        self.env["ir.config_parameter"].sudo().set_param("cledoo_mcp.enabled", "False")
+        set_param(self.env["ir.config_parameter"].sudo(), "cledoo_mcp.enabled", "False")
         self.env.flush_all()
         self.assertEqual(self.url_open(
             "/.well-known/oauth-authorization-server").status_code, 404)

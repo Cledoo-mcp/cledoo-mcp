@@ -6,6 +6,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import ToolAccessError
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
@@ -17,7 +18,7 @@ class TestPolicy(TransactionCase):
         self.ctx = {"principal": {"kind": "apikey", "uid": self.env.uid,
                                   "token_id": None, "apikey_id": None}}
         self.icp = self.env["ir.config_parameter"].sudo()
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "False")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "False")
 
     def test_deny_rule_blocks_matching_call(self):
         rule = self.Policy.create({
@@ -55,7 +56,7 @@ class TestPolicy(TransactionCase):
                                   context=self.ctx)
 
     def test_default_deny(self):
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "True")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "True")
         with self.assertRaises(ToolAccessError):
             self.gw._execute_tool(self.env.uid, "count_records",
                                   {"model": "res.partner"},

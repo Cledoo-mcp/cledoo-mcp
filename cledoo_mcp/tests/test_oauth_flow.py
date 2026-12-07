@@ -7,13 +7,14 @@ from urllib.parse import urlparse, parse_qs
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import get_param, set_param
 
 
 @tagged("post_install", "-at_install")
 class TestOAuthAuthorize(HttpCase):
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("cledoo_mcp.enabled", "True")
+        set_param(self.env["ir.config_parameter"].sudo(), "cledoo_mcp.enabled", "True")
         self.client = self.env["mcp.oauth.client"]._register_client(
             "Claude", ["https://claude.ai/cb"])
         self.env.flush_all()
@@ -106,7 +107,7 @@ class TestOAuthAuthorize(HttpCase):
         self.assertIn("unverified application", r.text)
 
     def test_trusted_hosts_param_override(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.trusted_redirect_hosts", "other-ai.example")
         self.env.flush_all()
         self.authenticate("admin", "admin")
@@ -185,7 +186,7 @@ class TestOAuthAuthorize(HttpCase):
 
     def test_authorize_accepts_own_resource(self):
         self.authenticate("admin", "admin")
-        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base = get_param(self.env["ir.config_parameter"].sudo(), "web.base.url")
         r = self.url_open(self._authorize_url(resource=base + "/mcp"))
         self.assertEqual(r.status_code, 200)
         self.assertIn("Authorize", r.text)

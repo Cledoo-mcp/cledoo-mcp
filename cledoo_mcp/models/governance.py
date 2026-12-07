@@ -33,6 +33,7 @@ from odoo import fields, models
 from odoo.addons.cledoo_mcp.lib.tools import (
     TOOLS, ToolAccessError, ToolError, ToolInvalidParamsError)
 from odoo.addons.cledoo_mcp.models.gateway import UnknownToolError
+from ..lib.params import get_param
 
 _logger = logging.getLogger(__name__)
 
@@ -49,7 +50,7 @@ SUPERPOWER_GROUP = "cledoo_mcp.group_superpower"
 # the pipeline (automations). Every model named "mcp.*" is protected too.
 GUARD_PROTECTED_MODELS = frozenset({
     "ir.config_parameter", "res.groups", "res.users.apikeys",
-    "ir.rule", "ir.model.access", "ir.model", "ir.model.fields",
+    "ir.rule", "ir.model.access", "ir.access", "ir.model", "ir.model.fields",
     "ir.actions.server", "ir.cron", "base.automation",
     "ir.ui.view", "ir.actions.report", "ir.module.module",
     "auth.oauth.provider",
@@ -359,7 +360,7 @@ class McpGatewayGovernance(models.AbstractModel):
         (default, also when the parameter is absent): never. "guarded":
         always. "superpower": always, except for members of the MCP
         Superpower group. Any other stored value fails CLOSED."""
-        mode = self.env["ir.config_parameter"].sudo().get_param(
+        mode = get_param(self.env["ir.config_parameter"].sudo(),
             GUARD_MODE_PARAM) or "full"
         if mode == "full":
             return False
@@ -425,7 +426,7 @@ class McpGatewayGovernance(models.AbstractModel):
     def _param_true(self, key):
         """Tolerant boolean read of a security switch: a hand-set "true"
         or "1" must switch it ON, not silently fail open."""
-        val = self.env["ir.config_parameter"].sudo().get_param(key)
+        val = get_param(self.env["ir.config_parameter"].sudo(), key)
         return str(val or "").strip().lower() in _TRUTHY
 
     def _stable_principal_key(self, req):

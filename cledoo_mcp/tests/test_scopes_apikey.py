@@ -4,6 +4,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import ToolAccessError
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -12,7 +13,7 @@ class TestApikeyScopes(TransactionCase):
         super().setUp()
         self.gw = self.env["mcp.gateway"]
         Keys = self.env["res.users.apikeys"].with_user(self.env.uid)
-        Keys._generate(None, "scope-test", None)
+        Keys._generate(DEFAULT_KEY_SCOPE, "scope-test", None)
         self.key = self.env["res.users.apikeys"].sudo().search(
             [("name", "=", "scope-test")], limit=1)
 

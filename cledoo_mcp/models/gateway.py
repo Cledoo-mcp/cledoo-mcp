@@ -31,6 +31,7 @@ Seam contract (the error ABI the controller relies on):
 from odoo import models
 
 from odoo.addons.cledoo_mcp.lib.tools import TOOLS
+from ..lib.params import get_param
 
 
 class UnknownToolError(KeyError):
@@ -93,7 +94,7 @@ class McpGateway(models.AbstractModel):
         the API-key user's login. None when the annotate toggle is off or
         the transport gave no principal."""
         icp = self.env["ir.config_parameter"].sudo()
-        if icp.get_param("cledoo_mcp.annotate_messages", "True") == "False":
+        if get_param(icp, "cledoo_mcp.annotate_messages", "True") == "False":
             return None
         principal = (context or {}).get("principal") or {}
         if principal.get("kind") == "oauth" and principal.get("token_id"):

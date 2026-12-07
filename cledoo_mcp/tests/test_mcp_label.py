@@ -8,6 +8,7 @@ from datetime import timedelta
 from odoo.fields import Datetime
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
@@ -47,10 +48,10 @@ class TestMcpLabel(TransactionCase):
         self.assertEqual(msg.mcp_name, "Claude")
 
     def test_toggle_off_no_label(self):
-        self.icp.set_param("cledoo_mcp.annotate_messages", "False")
+        set_param(self.icp, "cledoo_mcp.annotate_messages", "False")
         msg = self._post(self.ctx)
         self.assertFalse(msg.mcp_name)
-        self.icp.set_param("cledoo_mcp.annotate_messages", "True")
+        set_param(self.icp, "cledoo_mcp.annotate_messages", "True")
 
     def test_no_principal_no_label(self):
         msg = self._post({"session_id": None})

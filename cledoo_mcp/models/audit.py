@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.fields import Datetime
+from ..lib.params import get_param
 
 RETENTION_DEFAULT_DAYS = 180
 
@@ -44,7 +45,7 @@ class McpAuditLog(models.Model):
 
     @api.autovacuum
     def _gc_expired(self):
-        days = int(self.env["ir.config_parameter"].sudo().get_param(
+        days = int(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.audit_retention_days", RETENTION_DEFAULT_DAYS))
         if days <= 0:
             return
