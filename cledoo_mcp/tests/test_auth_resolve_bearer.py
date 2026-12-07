@@ -16,6 +16,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.auth import resolve_bearer
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -37,7 +38,7 @@ class TestResolveBearer(TransactionCase):
             gf: [(6, 0, [self.env.ref("base.group_user").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         key = self.env["res.users.apikeys"].with_user(user)._generate(
-            None, "rb", expiration)
+            DEFAULT_KEY_SCOPE, "rb", expiration)
         self.assertEqual(resolve_bearer(self.env, key), user.id)
 
     def test_garbage_and_empty_return_none(self):

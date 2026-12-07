@@ -7,6 +7,8 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, TransactionCase
 
 from odoo.addons.cledoo_mcp.lib import ratelimit
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -57,15 +59,15 @@ class TestRateLimitHttp(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         icp = cls.env["ir.config_parameter"].sudo()
-        icp.set_param("cledoo_mcp.enabled", "True")
-        icp.set_param("cledoo_mcp.rate_limit", "3")
+        set_param(icp, "cledoo_mcp.enabled", "True")
+        set_param(icp, "cledoo_mcp.rate_limit", "3")
         gf = "group_ids" if "group_ids" in cls.env["res.users"]._fields else "groups_id"
         cls.user = cls.env["res.users"].create({
             "name": "RL User", "login": "mcp-rl-user",
             gf: [(6, 0, [cls.env.ref("base.group_user").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "rl-key", expiration)
+            DEFAULT_KEY_SCOPE, "rl-key", expiration)
         cls.env.flush_all()
 
     def setUp(self):
@@ -87,14 +89,14 @@ class TestRateLimitHttp(HttpCase):
         self.assertEqual(r.json()["error"]["message"], "Rate limit exceeded")
 
     def test_zero_disables_limiter(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.rate_limit", "0")
         self.env.flush_all()
         for _ in range(10):
             self.assertEqual(self._ping().status_code, 200)
 
     def test_register_endpoint_is_throttled_per_ip(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.register_rate_limit", "2")
         self.env.flush_all()
         body = json.dumps({"client_name": "T",
@@ -112,7 +114,7 @@ class TestRateLimitHttp(HttpCase):
         # Without proxy_mode, remote_addr is the proxy for every caller;
         # the throttle must fall back to X-Forwarded-For so one client's
         # burst does not starve another's registrations.
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.register_rate_limit", "1")
         self.env.flush_all()
         body = json.dumps({"client_name": "T",

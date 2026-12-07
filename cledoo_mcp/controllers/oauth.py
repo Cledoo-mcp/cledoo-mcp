@@ -16,6 +16,7 @@ from odoo import http
 from odoo.http import request
 
 from odoo.addons.cledoo_mcp.lib.params import is_enabled
+from ..lib.params import get_param
 
 _logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ def _client_ip():
 
 def _redirect_host_trusted(redirect_uri):
     host = (urlsplit(redirect_uri).hostname or "").lower()
-    raw = request.env["ir.config_parameter"].sudo().get_param(
+    raw = get_param(request.env["ir.config_parameter"].sudo(),
         "cledoo_mcp.trusted_redirect_hosts",
         TRUSTED_REDIRECT_HOSTS_DEFAULT)
     trusted = {h.strip().lower() for h in (raw or "").split(",") if h.strip()}
@@ -65,7 +66,7 @@ def _enabled():
 
 
 def _base_url():
-    return (request.env["ir.config_parameter"].sudo().get_param(
+    return (get_param(request.env["ir.config_parameter"].sudo(),
         "web.base.url") or "").rstrip("/")
 
 

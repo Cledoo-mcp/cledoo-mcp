@@ -7,6 +7,8 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase
 
 from odoo.addons.cledoo_mcp.lib import ratelimit
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -15,15 +17,15 @@ class TestEndpointActivity(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         icp = cls.env["ir.config_parameter"].sudo()
-        icp.set_param("cledoo_mcp.enabled", "True")
-        icp.set_param("cledoo_mcp.rate_limit", "0")
+        set_param(icp, "cledoo_mcp.enabled", "True")
+        set_param(icp, "cledoo_mcp.rate_limit", "0")
         gf = "group_ids" if "group_ids" in cls.env["res.users"]._fields else "groups_id"
         cls.user = cls.env["res.users"].create({
             "name": "Act User", "login": "mcp-act-user",
             gf: [(6, 0, [cls.env.ref("base.group_user").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "act-key", expiration)
+            DEFAULT_KEY_SCOPE, "act-key", expiration)
         cls.env.flush_all()
 
     def setUp(self):

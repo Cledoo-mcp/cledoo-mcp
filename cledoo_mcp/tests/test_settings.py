@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Cledoo
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from ..lib.params import get_param, set_param
 
 
 
@@ -11,18 +12,18 @@ class TestMcpSettings(TransactionCase):
         S = self.env["res.config.settings"]
         s = S.create({"mcp_enabled": True})
         s.execute()
-        self.assertEqual(self.env["ir.config_parameter"].sudo().get_param(
+        self.assertEqual(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled"), "True")
         s2 = S.create({"mcp_enabled": False})
         s2.execute()
-        self.assertNotEqual(self.env["ir.config_parameter"].sudo().get_param(
+        self.assertNotEqual(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled"), "True")
 
     def test_default_is_disabled(self):
         # fresh install: param absent or not "True"
         self.env["ir.config_parameter"].sudo().search(
             [("key", "=", "cledoo_mcp.enabled")]).unlink()
-        self.assertNotEqual(self.env["ir.config_parameter"].sudo().get_param(
+        self.assertNotEqual(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled"), "True")
 
     def test_endpoint_url_computed(self):
@@ -31,20 +32,20 @@ class TestMcpSettings(TransactionCase):
 
     def test_base_url_warnings_computed(self):
         icp = self.env["ir.config_parameter"].sudo()
-        icp.set_param("web.base.url", "http://erp.internal.lan")
-        icp.set_param("web.base.url.freeze", "False")
+        set_param(icp, "web.base.url", "http://erp.internal.lan")
+        set_param(icp, "web.base.url.freeze", "False")
         s = self.env["res.config.settings"].create({})
         self.assertTrue(s.mcp_base_url_insecure)
         self.assertTrue(s.mcp_base_url_unfrozen)
-        icp.set_param("web.base.url", "https://erp.example.com")
-        icp.set_param("web.base.url.freeze", "True")
+        set_param(icp, "web.base.url", "https://erp.example.com")
+        set_param(icp, "web.base.url.freeze", "True")
         s2 = self.env["res.config.settings"].create({})
         self.assertFalse(s2.mcp_base_url_insecure)
         self.assertFalse(s2.mcp_base_url_unfrozen)
 
     def test_localhost_http_not_flagged(self):
         # dev instances on http://localhost must not see the warning
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "web.base.url", "http://localhost:8069")
         s = self.env["res.config.settings"].create({})
         self.assertFalse(s.mcp_base_url_insecure)
@@ -73,7 +74,7 @@ class TestAnnotateToggle(TransactionCase):
         s = self.env["res.config.settings"].create(
             {"mcp_annotate_messages": False})
         s.execute()
-        self.assertEqual(self.env["ir.config_parameter"].sudo().get_param(
+        self.assertEqual(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.annotate_messages"), "False")
         again = self.env["res.config.settings"].create({})
         self.assertFalse(again.mcp_annotate_messages)

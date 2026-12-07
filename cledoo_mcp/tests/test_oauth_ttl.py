@@ -15,12 +15,13 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, TransactionCase
 
 from odoo.addons.cledoo_mcp.models import oauth as O
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
 class TestAccessTtl(TransactionCase):
     def _set(self, val):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.oauth_access_ttl_hours", val)
 
     def test_default_is_eight_hours(self):
@@ -51,9 +52,9 @@ class TestAccessTtl(TransactionCase):
 @tagged("post_install", "-at_install")
 class TestTokenEndpointExpiresIn(HttpCase):
     def test_expires_in_matches_configured_ttl(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.oauth_access_ttl_hours", "2")
         client = self.env["mcp.oauth.client"]._register_client(
             "Claude", ["https://claude.ai/cb"])

@@ -7,6 +7,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import ToolAccessError, ToolError
+from ..lib.params import get_param, set_param
 
 
 @tagged("post_install", "-at_install")
@@ -33,7 +34,7 @@ class TestGuardrails(TransactionCase):
             {"name": "Guarded Co", "email": "g@example.com"})
 
     def _mode(self, mode):
-        self.icp.set_param("cledoo_mcp.guard_mode", mode)
+        set_param(self.icp, "cledoo_mcp.guard_mode", mode)
 
     def _ctx(self, user):
         return {"principal": {"kind": "apikey", "uid": user.id,
@@ -56,7 +57,7 @@ class TestGuardrails(TransactionCase):
     # -- mode resolution ----------------------------------------------------
 
     def test_default_mode_is_full(self):
-        self.assertFalse(self.icp.get_param("cledoo_mcp.guard_mode"))
+        self.assertFalse(get_param(self.icp, "cledoo_mcp.guard_mode"))
         self.assertFalse(self.gw._guardrails_apply(self.plain.id))
 
     def test_mode_matrix(self):
@@ -153,7 +154,7 @@ class TestGuardrails(TransactionCase):
             self._call(self.plain, "update_record", {
                 "model": "ir.config_parameter", "record_id": param.id,
                 "values": {"value": "full"}})
-        self.assertEqual(self.icp.get_param("cledoo_mcp.guard_mode"),
+        self.assertEqual(get_param(self.icp, "cledoo_mcp.guard_mode"),
                          "guarded")
 
     def test_cannot_self_grant_superpower(self):
@@ -233,7 +234,7 @@ class TestGuardrails(TransactionCase):
             "mcp_guard_mode": "superpower",
             "mcp_superpower_user_ids": [(6, 0, [self.plain.id])]})
         s.execute()
-        self.assertEqual(self.icp.get_param("cledoo_mcp.guard_mode"),
+        self.assertEqual(get_param(self.icp, "cledoo_mcp.guard_mode"),
                          "superpower")
         self.assertFalse(self.gw._guardrails_apply(self.plain.id))
         self.assertTrue(self.gw._guardrails_apply(self.power.id))

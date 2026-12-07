@@ -21,7 +21,15 @@ created through the standard "New API Key" UI wizard
 `_generate(None, name, expiration_date)`) -- matches regardless of the
 scope we ask for. A key deliberately scoped to something other than
 'rpc' would correctly NOT match here.
+
+Odoo 20 made the scope mandatory and the match strict
+(``scope = %(scope)s``): the "New API Key" wizard now creates keys with
+the scope 'rpc' by default, which is still the one asked for here.
 """
+from odoo.release import version_info
+
+# Scope of a key created from the standard "New API Key" wizard.
+DEFAULT_KEY_SCOPE = "rpc" if version_info[0] >= 20 else None
 
 
 def resolve_api_key(env, token):

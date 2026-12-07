@@ -15,6 +15,7 @@ from types import SimpleNamespace
 
 from odoo import fields, models
 from odoo.fields import Datetime
+from ..lib.params import get_param
 
 
 class McpPolicySimulate(models.TransientModel):
@@ -42,7 +43,7 @@ class McpPolicySimulate(models.TransientModel):
         self.ensure_one()
         rule = self.policy_id
         Policy = self.env["mcp.policy"]
-        default_deny = self.env["ir.config_parameter"].sudo().get_param(
+        default_deny = get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.policy_default_deny") == "True"
         cutoff = Datetime.now() - timedelta(days=self.days)
         rows = self.env["mcp.audit.log"].sudo().search(

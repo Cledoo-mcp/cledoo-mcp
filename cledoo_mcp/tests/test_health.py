@@ -4,6 +4,8 @@ import datetime
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -11,7 +13,7 @@ class TestHealth(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
         gf = "group_ids" if "group_ids" in cls.env["res.users"]._fields else "groups_id"
         cls.user = cls.env["res.users"].create({
@@ -19,7 +21,7 @@ class TestHealth(HttpCase):
             gf: [(6, 0, [cls.env.ref("base.group_user").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "health-key", expiration)
+            DEFAULT_KEY_SCOPE, "health-key", expiration)
         cls.env.flush_all()
 
     def test_anonymous_gets_status_only(self):
@@ -37,7 +39,7 @@ class TestHealth(HttpCase):
     def test_disabled_module_still_answers(self):
         # /mcp/health is the ONLY route that answers when the toggle is
         # off: a 404 here is one of the failure modes it diagnoses.
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "False")
         self.env.flush_all()
         r = self.url_open("/mcp/health")
@@ -46,8 +48,8 @@ class TestHealth(HttpCase):
 
     def test_bearer_gets_details_and_hints(self):
         icp = self.env["ir.config_parameter"].sudo()
-        icp.set_param("web.base.url", "http://erp.internal.lan")
-        icp.set_param("web.base.url.freeze", "False")
+        set_param(icp, "web.base.url", "http://erp.internal.lan")
+        set_param(icp, "web.base.url.freeze", "False")
         self.env.flush_all()
         r = self.url_open("/mcp/health", headers={
             "Authorization": "Bearer %s" % self.key})

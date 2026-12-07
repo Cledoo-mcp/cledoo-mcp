@@ -15,6 +15,7 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, TransactionCase
 
 from odoo.addons.cledoo_mcp.lib import tools as T
+from ..lib.binary import raw_bytes
 
 
 def _call(case, name, **kw):
@@ -41,7 +42,7 @@ class TestExportDownloadUrl(TransactionCase):
         att = self.env["ir.attachment"].browse(att_id)
         self.assertTrue(att.exists())
         self.assertEqual(att.mimetype, "text/csv")
-        self.assertIn(b"name", base64.b64decode(att.datas))
+        self.assertIn(b"name", raw_bytes(att.raw))
 
     def test_export_inline_true_returns_base64(self):
         res = _call(self, "export_records", model="res.partner",

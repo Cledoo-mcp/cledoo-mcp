@@ -6,13 +6,14 @@ import json
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import set_param
 
 
 @tagged("post_install", "-at_install")
 class TestOAuthToken(HttpCase):
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("cledoo_mcp.enabled", "True")
+        set_param(self.env["ir.config_parameter"].sudo(), "cledoo_mcp.enabled", "True")
         self.client = self.env["mcp.oauth.client"]._register_client("Claude", ["https://claude.ai/cb"])
         self.verifier = "verifier-abc-1234567890"
         challenge = base64.urlsafe_b64encode(

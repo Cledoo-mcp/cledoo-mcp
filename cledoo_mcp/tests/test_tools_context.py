@@ -86,14 +86,13 @@ class TestToolsContext(TransactionCase):
         self.assertNotIn("child_ids", row)      # one2many
 
     def test_requested_binary_comes_back_as_placeholder(self):
-        import base64
-        # ir.attachment.datas: a real binary field with no image validation
+        # ir.attachment.raw: a real binary field with no image validation
+        # (ir.attachment.datas no longer exists on Odoo 20)
         att = self.env["ir.attachment"].create(
-            {"name": "blob.bin",
-             "datas": base64.b64encode(b"x" * 3000).decode()})
+            {"name": "blob.bin", "raw": b"x" * 3000})
         res = self.call("get_record", model="ir.attachment",
-                        record_id=att.id, fields=["name", "datas"])
-        val = res["record"]["datas"]
+                        record_id=att.id, fields=["name", "raw"])
+        val = res["record"]["raw"]
         self.assertTrue(val["__binary__"])
         self.assertGreater(val["size_bytes"], 0)
 

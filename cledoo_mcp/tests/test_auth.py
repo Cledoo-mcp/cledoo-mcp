@@ -14,6 +14,8 @@ import json
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -30,7 +32,7 @@ class TestMcpHttpAuth(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
         gf = "group_ids" if "group_ids" in cls.env["res.users"]._fields else "groups_id"
         cls.user = cls.env["res.users"].create({
@@ -47,10 +49,10 @@ class TestMcpHttpAuth(HttpCase):
     @classmethod
     def _generate_args(cls):
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
-        return (None, "test-key", expiration)
+        return (DEFAULT_KEY_SCOPE, "test-key", expiration)
 
     def _set_enabled(self, value):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", value)
         self.env.flush_all()
 
