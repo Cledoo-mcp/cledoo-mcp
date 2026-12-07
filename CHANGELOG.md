@@ -10,7 +10,11 @@ Ce qui part en production, le plus récent en haut. Lu chaque matin par HootHoot
 ```
 
 La mention `HootHoot :` ne s'ajoute que si la PR répond à une tâche du prompt. Une ligne dit ce qui change, pas comment c'est codé.
-Branches `18.0` et `19.0` : une même ligne vaut pour les deux sauf mention. Une version publiée sur l'Odoo Apps Store prend aussi sa ligne `## <version> (AAAA-MM-JJ)`.
+Branches `18.0`, `19.0` et `20.0` : une même ligne vaut pour toutes sauf mention. Une version publiée sur l'Odoo Apps Store prend aussi sa ligne `## <version> (AAAA-MM-JJ)`.
+
+## 2026-12-07
+- Branche `20.0` : le module s'installe et fonctionne sur Odoo 20 Community (417 tests verts sur 18, 19 et 20) ; sur Odoo 20 Enterprise, il est déclaré incompatible avec le serveur MCP d'Odoo (`ai_mcp`) et reste éteint s'il le trouve · HootHoot : version pour Odoo 20 du module
+- Le badge « MCP » des messages du chatter fonctionne aussi sur Odoo 20
 
 ## 2026-12-03
 - Manifeste : site web vers cledoo.com avec UTM ; la fiche du Store liste les 18 outils (branche store-utm, à pousser)
