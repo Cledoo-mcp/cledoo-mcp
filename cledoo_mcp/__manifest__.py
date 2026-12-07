@@ -2,10 +2,11 @@
 # Copyright (c) 2026 Cledoo
 {
     "name": "Cledoo: Odoo MCP Server - Claude, GPT, Copilot",
-    # Kept series-neutral in the source tree: it runs on both Odoo 18 and
-    # 19, and a hard series prefix makes the *other* series refuse to
-    # install. The release branches prefix it per series (18.0.2.0.0 on
-    # branch 18.0, 19.0.2.0.0 on branch 19.0).
+    # The source tree is the same on every series (18, 19, 20); a hard
+    # series prefix makes the other series refuse to install, so each
+    # release branch carries its own (18.0.2.0.0 on branch 18.0, ...).
+    # Branch 20.0 also differs by its access-rights file (ir.access.csv)
+    # and by "excludes".
     "version": "18.0.2.0.0",
     "summary": "MCP Server for Odoo: connect Claude, ChatGPT, Copilot and any "
                "AI agent. Free and open source, secured by your own Odoo "
@@ -25,7 +26,7 @@ Every tool runs as the connected user, under their existing Odoo ACLs,
 record rules and field rights -- exactly what they can do in the UI.
 Token-efficient by design: a curated model catalog, compact metadata and
 response guards so the AI spends its context on answers, not noise. Multi-
-company aware, tested on Odoo 18 and 19.
+company aware, tested on Odoo 18, 19 and 20 (Community).
 
 Govern the AI itself, all included: an AI access mode (full access,
 guardrails, or guardrails for everyone but a few trusted users), a global

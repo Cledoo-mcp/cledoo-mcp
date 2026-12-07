@@ -3,6 +3,7 @@
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3.0-blue.svg)](LICENSE)
 [![Odoo 18](https://img.shields.io/badge/Odoo-18.0-875A7B.svg)](../../tree/18.0)
 [![Odoo 19](https://img.shields.io/badge/Odoo-19.0-875A7B.svg)](../../tree/19.0)
+[![Odoo 20](https://img.shields.io/badge/Odoo-20.0-875A7B.svg)](../../tree/20.0)
 [![MCP](https://img.shields.io/badge/protocol-MCP-black.svg)](https://modelcontextprotocol.io)
 
 Turn your Odoo instance into a native **MCP (Model Context Protocol)** server.
@@ -41,15 +42,15 @@ more. No external server, no SaaS relay: your data never leaves your instance.
   with the AI client's name, so humans always know who wrote what.
 - **Built for operations** — a `/mcp/health` endpoint that self-diagnoses the
   most common deployment issues, per-connection rate limiting. Multi-company
-  aware. Tested on Odoo 18 and 19.
+  aware. Tested on Odoo 18, 19 and 20 (Community edition for 20).
 - **Zero dependencies** — stdlib-only Python, no extra process to host, no
   call to any external service.
 
 ## Quickstart
 
 1. Drop `cledoo_mcp/` on your addons path and install it from Apps
-   (use the branch matching your Odoo series: [`18.0`](../../tree/18.0) or
-   [`19.0`](../../tree/19.0)). Detailed steps in
+   (use the branch matching your Odoo series: [`18.0`](../../tree/18.0),
+   [`19.0`](../../tree/19.0) or [`20.0`](../../tree/20.0)). Detailed steps in
    [Installation](#installation) below.
 2. **Settings > General Settings > MCP Server** → enable. The endpoint URL is
    shown once enabled. (Restart a long-running Odoo process so it serves the
@@ -207,7 +208,12 @@ The module collects no data and contacts no external service.
 
 Odoo-ecosystem convention: **one branch per Odoo series** — no `main`.
 Install from the branch matching your Odoo version:
-[`18.0`](../../tree/18.0) · [`19.0`](../../tree/19.0)
+[`18.0`](../../tree/18.0) · [`19.0`](../../tree/19.0) · [`20.0`](../../tree/20.0)
+
+**Odoo 20.** The `20.0` branch is for Odoo 20 Community. Odoo 20 Enterprise
+has its own MCP server (module `ai_mcp`, installed with the AI app) on the same
+`/mcp` address: the two modules are declared incompatible, and Cledoo MCP
+stays off if it finds Odoo's server. Odoo 20 also requires PostgreSQL 16.
 
 The test suite runs with `--test-tags /cledoo_mcp`.
 
