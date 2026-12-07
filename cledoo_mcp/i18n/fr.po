@@ -1657,3 +1657,15 @@ msgstr ""
 "arrêtés par un garde-fou. « Voir les appels » liste les appels que\n"
 "            la règle sélectionnée remporte. (Les règles au niveau des champs comptent les correspondances de modèle —\n"
 "            les lignes stockées ne conservent aucune valeur.)"
+
+#. module: cledoo_mcp
+#. odoo-python
+#: code:addons/cledoo_mcp/models/res_config_settings.py:0
+msgid ""
+"Odoo's own MCP server (AI app) is installed on this database and already "
+"answers on /mcp. Cledoo MCP cannot be turned on next to it: use Odoo's "
+"server, or uninstall the \"AI MCP Server\" module first."
+msgstr ""
+"Le serveur MCP d'Odoo (application IA) est installé sur cette base et "
+"répond déjà sur /mcp. Cledoo MCP ne peut pas être activé à côté : utilisez "
+"le serveur d'Odoo, ou désinstallez d'abord le module « AI MCP Server »."

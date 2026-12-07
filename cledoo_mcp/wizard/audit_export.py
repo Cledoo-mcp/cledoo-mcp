@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-import base64
 import csv
 import io
 import json
 
 from odoo import fields, models
+from ..lib.binary import to_field
 
 COLUMNS = ["id", "create_date", "principal_key", "kind", "user_id", "tool",
            "model", "operation", "res_ids", "outcome", "code",
@@ -71,7 +71,7 @@ class McpAuditExport(models.TransientModel):
             writer.writeheader()
             writer.writerows(csv_records)
             raw, ext = buf.getvalue().encode("utf-8-sig"), "csv"
-        self.write({"file": base64.b64encode(raw),
+        self.write({"file": to_field(raw),
                     "filename": "mcp_audit.%s" % ext})
         return {"type": "ir.actions.act_window", "res_model": self._name,
                 "res_id": self.id, "view_mode": "form", "target": "new"}

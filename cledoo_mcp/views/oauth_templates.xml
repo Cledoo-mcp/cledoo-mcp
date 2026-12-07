@@ -70,7 +70,7 @@
     <div class="border rounded p-3 mb-4 bg-light">
       <p class="small fw-bold mb-2">If you allow, this application will be able to:</p>
       <ul class="small mb-0 ps-3">
-        <li t-foreach="permissions" t-as="perm" t-esc="perm"/>
+        <t t-foreach="permissions" t-as="perm"><li t-out="perm"/></t>
       </ul>
     </div>
   </template>

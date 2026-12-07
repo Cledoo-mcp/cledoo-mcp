@@ -5,6 +5,8 @@ import json
 
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from ..lib.params import get_param
+from ..lib.binary import field_bytes
 
 
 @tagged("post_install", "-at_install")
@@ -23,7 +25,7 @@ class TestAuditExport(TransactionCase):
     def test_export_jsonl(self):
         wiz = self.env["mcp.audit.export"].create({"format": "jsonl"})
         wiz.action_export()
-        lines = base64.b64decode(wiz.file).decode().strip().splitlines()
+        lines = field_bytes(wiz.file).decode().strip().splitlines()
         self.assertGreaterEqual(len(lines), 2)
         rec = json.loads(lines[0])
         self.assertIn("principal_key", rec)
@@ -32,7 +34,7 @@ class TestAuditExport(TransactionCase):
     def test_export_csv_has_header(self):
         wiz = self.env["mcp.audit.export"].create({"format": "csv"})
         wiz.action_export()
-        text = base64.b64decode(wiz.file).decode("utf-8-sig")
+        text = field_bytes(wiz.file).decode("utf-8-sig")
         self.assertTrue(text.startswith("id,"))
         self.assertIn("count_records", text)
 
@@ -45,7 +47,7 @@ class TestAuditExport(TransactionCase):
              "outcome": "ok", "duration_ms": 0})
         wiz = self.env["mcp.audit.export"].create({"format": "jsonl"})
         wiz.action_export()
-        lines = base64.b64decode(wiz.file).decode().strip().splitlines()
+        lines = field_bytes(wiz.file).decode().strip().splitlines()
         recs = [json.loads(line) for line in lines]
         zero = next(r for r in recs if r["principal_key"] == "apikey:7")
         self.assertEqual(zero["duration_ms"], 0)
@@ -53,7 +55,7 @@ class TestAuditExport(TransactionCase):
         self.assertEqual(zero["code"], "")
         wiz_csv = self.env["mcp.audit.export"].create({"format": "csv"})
         wiz_csv.action_export()
-        text = base64.b64decode(wiz_csv.file).decode("utf-8-sig")
+        text = field_bytes(wiz_csv.file).decode("utf-8-sig")
         row = next(l for l in text.splitlines() if "apikey:7" in l)
         # ...,outcome,code,duration_ms,... -> ok,,0
         self.assertIn("ok,,0,", row)
@@ -70,14 +72,14 @@ class TestAuditExport(TransactionCase):
              "model": "+cmd", "operation": "read", "outcome": "ok"})
         wiz = self.env["mcp.audit.export"].create({"format": "csv"})
         wiz.action_export()
-        text = base64.b64decode(wiz.file).decode("utf-8-sig")
+        text = field_bytes(wiz.file).decode("utf-8-sig")
         row = next(l for l in text.splitlines() if "apikey:9" in l)
         self.assertIn("'=HYPERLINK", row)
         self.assertIn("'+cmd", row)
 
         wiz_jsonl = self.env["mcp.audit.export"].create({"format": "jsonl"})
         wiz_jsonl.action_export()
-        lines = base64.b64decode(wiz_jsonl.file).decode().strip().splitlines()
+        lines = field_bytes(wiz_jsonl.file).decode().strip().splitlines()
         recs = [json.loads(line) for line in lines]
         rec = next(r for r in recs if r["principal_key"] == "apikey:9")
         self.assertEqual(rec["tool"], '=HYPERLINK("http://evil",  "x")')
@@ -87,5 +89,5 @@ class TestAuditExport(TransactionCase):
         s = self.env["res.config.settings"].create(
             {"mcp_audit_retention_days": 30})
         s.execute()
-        self.assertEqual(self.env["ir.config_parameter"].sudo().get_param(
+        self.assertEqual(get_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.audit_retention_days"), "30")

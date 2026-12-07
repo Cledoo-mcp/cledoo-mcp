@@ -6,6 +6,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.auth import resolve_bearer_details
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -41,7 +42,7 @@ class TestSeamScopeHooks(TransactionCase):
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         key = self.env["res.users.apikeys"].with_user(2)
         # _generate(scope, name, expiration_date) — positional on 18+19
-        raw = key._generate(None, "seam-test", expiration)
+        raw = key._generate(DEFAULT_KEY_SCOPE, "seam-test", expiration)
         details = resolve_bearer_details(self.env, raw)
         self.assertEqual(details["kind"], "apikey")
         rec = self.env["res.users.apikeys"].sudo().search(

@@ -8,6 +8,8 @@ import json
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from ..lib.params import get_param, set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -15,7 +17,7 @@ class TestControllerHardening(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
         gf = "group_ids" if "group_ids" in cls.env["res.users"]._fields else "groups_id"
         cls.user = cls.env["res.users"].create({
@@ -24,7 +26,7 @@ class TestControllerHardening(HttpCase):
                          cls.env.ref("base.group_partner_manager").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "hardening-key", expiration)
+            DEFAULT_KEY_SCOPE, "hardening-key", expiration)
         cls.partner = cls.env["res.partner"].create({"name": "Savepoint Co"})
         cls.env.flush_all()
 
@@ -113,7 +115,7 @@ class TestControllerHardening(HttpCase):
 
     def test_same_origin_and_localhost_post_ok(self):
         body = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
-        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base = get_param(self.env["ir.config_parameter"].sudo(), "web.base.url")
         for origin in (base, "http://localhost:8069", "http://127.0.0.1:3000"):
             r = self.url_open("/mcp", data=json.dumps(body), headers={
                 "Content-Type": "application/json",

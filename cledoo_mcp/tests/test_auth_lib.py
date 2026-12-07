@@ -20,6 +20,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.auth import resolve_api_key
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -46,7 +47,7 @@ class TestResolveApiKey(TransactionCase):
     @classmethod
     def _generate_args(cls):
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
-        return (None, "test-key", expiration)
+        return (DEFAULT_KEY_SCOPE, "test-key", expiration)
 
     def test_valid_key_resolves_uid(self):
         self.assertEqual(resolve_api_key(self.env, self.key), self.user.id)

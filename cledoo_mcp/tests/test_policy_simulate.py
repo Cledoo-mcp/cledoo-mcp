@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Cledoo
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from ..lib.params import set_param
 
 
 
@@ -21,7 +22,7 @@ class TestPolicySimulate(TransactionCase):
         self.rule = self.env["mcp.policy"].sudo().create({
             "name": "no hr", "model_pattern": "hr.*", "verdict": "deny",
             "mode": "dry_run"})
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.policy_default_deny", "False")
 
     def _simulate(self, rule, days=30):
@@ -66,7 +67,7 @@ class TestPolicySimulate(TransactionCase):
         self.assertEqual(wiz.would_guard, 0)
 
     def test_default_deny_counts_unmatched_as_blocked(self):
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.policy_default_deny", "True")
         wiz = self._simulate(self.rule)
         # 2 hr rows blocked by the rule + the unmatched res.partner

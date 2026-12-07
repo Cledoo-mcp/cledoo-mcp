@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (c) 2026 Cledoo
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+from ..lib import params
+from ..lib.params import get_param, set_param
 
 
 class ResConfigSettings(models.TransientModel):
@@ -92,7 +95,7 @@ class ResConfigSettings(models.TransientModel):
     @api.depends("mcp_enabled")
     def _compute_mcp_endpoint_url(self):
         icp = self.env["ir.config_parameter"].sudo()
-        base = (icp.get_param("web.base.url") or "").rstrip("/")
+        base = (get_param(icp, "web.base.url") or "").rstrip("/")
         # Common on-prem misconfigurations that silently break the OAuth
         # discovery flow (metadata URLs derive from web.base.url):
         # - reverse proxy without proxy_mode -> base url stays http://
@@ -102,7 +105,7 @@ class ResConfigSettings(models.TransientModel):
         #   customer discover them as an opaque Claude connection failure.
         insecure = base.startswith("http://") and not any(
             h in base for h in ("localhost", "127.0.0.1"))
-        unfrozen = icp.get_param("web.base.url.freeze") != "True"
+        unfrozen = get_param(icp, "web.base.url.freeze") != "True"
         for rec in self:
             rec.mcp_endpoint_url = base + "/mcp"
             rec.mcp_base_url_insecure = insecure
@@ -131,12 +134,18 @@ class ResConfigSettings(models.TransientModel):
         return res
 
     def set_values(self):
+        if self.mcp_enabled and params.native_mcp_present(self.env):
+            raise UserError(_(
+                "Odoo's own MCP server (AI app) is installed on this "
+                "database and already answers on /mcp. Cledoo MCP cannot "
+                "be turned on next to it: use Odoo's server, or uninstall "
+                "the \"AI MCP Server\" module first."))
         res = super().set_values()
         # A Boolean with default=True and config_parameter is stored by
         # DELETING the parameter when unchecked, and an absent parameter
         # reads back as the default (True): write the literal instead so
         # the box can actually be turned off.
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.annotate_messages",
             "True" if self.mcp_annotate_messages else "False")
         group = self.env.ref("cledoo_mcp.group_superpower")

@@ -13,6 +13,8 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, TransactionCase
 
 from odoo.addons.cledoo_mcp.lib import tools as T
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -92,7 +94,7 @@ class TestCoercionOverHttp(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
         gf = ("group_ids" if "group_ids" in cls.env["res.users"]._fields
               else "groups_id")
@@ -102,7 +104,7 @@ class TestCoercionOverHttp(HttpCase):
                          cls.env.ref("base.group_partner_manager").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "coercion-key", expiration)
+            DEFAULT_KEY_SCOPE, "coercion-key", expiration)
         cls.env.flush_all()
 
     def _call_tool(self, name, arguments):

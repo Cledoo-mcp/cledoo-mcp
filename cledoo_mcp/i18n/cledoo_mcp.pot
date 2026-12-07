@@ -1626,3 +1626,12 @@ msgid ""
 "            selected rule wins. (Field-level rules count model matches —\n"
 "            stored rows keep no values.)"
 msgstr ""
+
+#. module: cledoo_mcp
+#. odoo-python
+#: code:addons/cledoo_mcp/models/res_config_settings.py:0
+msgid ""
+"Odoo's own MCP server (AI app) is installed on this database and already "
+"answers on /mcp. Cledoo MCP cannot be turned on next to it: use Odoo's "
+"server, or uninstall the \"AI MCP Server\" module first."
+msgstr ""

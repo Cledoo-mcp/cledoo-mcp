@@ -10,6 +10,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import ToolAccessError
+from ..lib.params import set_param
 
 PNG_B64 = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"
            "YPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
@@ -24,7 +25,7 @@ class TestReadResourcePolicy(TransactionCase):
         self.ctx = {"principal": {"kind": "apikey", "uid": self.env.uid,
                                   "token_id": None, "apikey_id": None}}
         self.icp = self.env["ir.config_parameter"].sudo()
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "False")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "False")
         self.partner = self.env["res.partner"].create(
             {"name": "RR Co", "image_1920": PNG_B64})
 
@@ -79,7 +80,7 @@ class TestReadResourcePolicy(TransactionCase):
         self.assertIn("__mcp_content__", res)
 
     def test_default_deny_blocks_read_resource(self):
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "True")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "True")
         with self.assertRaises(ToolAccessError):
             self.gw._execute_tool(self.env.uid, "read_resource",
                                   {"uri": self._uri()}, context=self.ctx)
@@ -102,7 +103,7 @@ class TestReadResourcePolicy(TransactionCase):
         return None, None
 
     def test_print_report_default_deny_blocked(self):
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "True")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "True")
         rep, rec = self._any_report()
         if not rep:
             self.skipTest("no renderable qweb report on this db")
@@ -115,7 +116,7 @@ class TestReadResourcePolicy(TransactionCase):
     def test_read_resource_unresolvable_model_default_deny(self):
         # A malformed/unresolvable target still falls under default-deny
         # rather than silently skipping policy (fail closed).
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "True")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "True")
         att = self.env["ir.attachment"].create(
             {"name": "loose.txt", "raw": b"no res_model here"})
         with self.assertRaises(ToolAccessError):

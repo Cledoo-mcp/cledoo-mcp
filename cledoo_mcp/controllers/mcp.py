@@ -19,6 +19,7 @@ from odoo import http
 from odoo.http import request
 
 from odoo.addons.cledoo_mcp.lib.jsonrpc import make_error, make_result, parse_request
+from ..lib.params import get_param
 
 _logger = logging.getLogger(__name__)
 PROTOCOL_VERSION = "2025-06-18"
@@ -200,8 +201,7 @@ class McpController(http.Controller):
             return True
         # host_url is only right behind a proxy when proxy_mode=True; web.base.url below covers the common misconfig.
         allowed = {request.httprequest.host_url.rstrip("/")}
-        base = (request.env["ir.config_parameter"].sudo()
-                .get_param("web.base.url") or "").rstrip("/")
+        base = (get_param(request.env["ir.config_parameter"].sudo(), "web.base.url") or "").rstrip("/")
         if base:
             allowed.add(base)
         return origin.rstrip("/") in allowed
@@ -428,11 +428,12 @@ class McpController(http.Controller):
         callers get booleans only; a valid Bearer adds actionable hints
         and instance details."""
         from odoo.addons.cledoo_mcp.lib.auth import resolve_bearer_details
-        from odoo.addons.cledoo_mcp.lib.params import get_int_param, is_enabled
+        from odoo.addons.cledoo_mcp.lib.params import (
+            get_int_param, is_enabled, native_mcp_present)
         from odoo.tools import config
 
         icp = request.env["ir.config_parameter"].sudo()
-        base = (icp.get_param("web.base.url") or "").rstrip("/")
+        base = (get_param(icp, "web.base.url") or "").rstrip("/")
         from urllib.parse import urlsplit
         enabled = is_enabled(request.env)
         checks = {
@@ -440,8 +441,10 @@ class McpController(http.Controller):
             "https": base.startswith("https://"),
             "host_match": urlsplit(base).netloc == request.httprequest.host,
             "base_url_frozen":
-                icp.get_param("web.base.url.freeze") == "True",
+                get_param(icp, "web.base.url.freeze") == "True",
             "proxy_mode": bool(config.get("proxy_mode")),
+            # False when Odoo 20's own MCP server owns /mcp (see lib/params)
+            "no_native_mcp": not native_mcp_present(request.env),
         }
         try:
             from odoo.service.db import list_dbs

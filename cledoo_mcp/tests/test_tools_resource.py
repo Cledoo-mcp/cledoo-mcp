@@ -6,6 +6,7 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib import tools as T
+from ..lib.params import set_param
 
 # Real 1x1 transparent PNG (valid magic bytes, decodable by image.mixin).
 PNG_B64 = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"
@@ -137,21 +138,21 @@ class TestReadResource(TransactionCase):
         att = self._attach("mid.bin", b"z" * (2 * 1024 * 1024),
                            "application/octet-stream")
         self.assertTrue(self.call(uri="odoo://attachment/%d" % att.id))
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.max_inline_mb", "1")
         with self.assertRaises(T.ToolUserError):
             self.call(uri="odoo://attachment/%d" % att.id)
 
     def test_reject_helper_reads_param(self):
         icp = self.env["ir.config_parameter"].sudo()
-        icp.set_param("cledoo_mcp.max_inline_mb", "1")
+        set_param(icp, "cledoo_mcp.max_inline_mb", "1")
         with self.assertRaises(T.ToolUserError):
             T._reject_if_too_large(self.env, 2 * 1024 * 1024, "Export")
         T._reject_if_too_large(self.env, 500, "Export")  # under limit: ok
 
     def test_reject_helper_ignores_zero(self):
         # A 0/negative override must not silently refuse everything.
-        self.env["ir.config_parameter"].sudo().set_param(
+        set_param(self.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.max_inline_mb", "0")
         T._reject_if_too_large(self.env, 2 * 1024 * 1024)  # default 5 MB
 

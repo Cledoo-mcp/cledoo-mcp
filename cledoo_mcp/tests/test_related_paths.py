@@ -10,6 +10,8 @@ from odoo.tests.common import TransactionCase
 
 from odoo.addons.cledoo_mcp.lib.tools import (
     ToolAccessError, ToolInvalidParamsError)
+from ..lib.params import get_param, set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -64,7 +66,7 @@ class TestRelatedPaths(TransactionCase):
                 "values": {"bank_ids": [[0, 0, {"acc_number": "X1"}]]}})
 
     def test_default_deny_covers_reached_models(self):
-        self.icp.set_param("cledoo_mcp.policy_default_deny", "True")
+        set_param(self.icp, "cledoo_mcp.policy_default_deny", "True")
         self.Policy.create({"name": "partners ok",
                             "model_pattern": "res.partner",
                             "verdict": "allow"})
@@ -74,7 +76,7 @@ class TestRelatedPaths(TransactionCase):
 
     def test_model_scope_covers_reached_models(self):
         key = self.env["res.users.apikeys"].sudo()._generate(
-            None, "scoped", None) if False else None
+            DEFAULT_KEY_SCOPE, "scoped", None) if False else None
         token_vals = {"scope_models": "res.partner"}
         raw = self.env["mcp.oauth.token"].sudo()._issue_pair(
             "client-x", self.env.uid, scope_vals=token_vals)
@@ -154,7 +156,7 @@ class TestRelatedPaths(TransactionCase):
     # -- the connection cannot dismantle its own governance ----------------
 
     def test_mcp_models_not_writable_in_any_mode(self):
-        self.assertFalse(self.icp.get_param("cledoo_mcp.guard_mode"))
+        self.assertFalse(get_param(self.icp, "cledoo_mcp.guard_mode"))
         rule = self.Policy.create({"name": "r", "model_pattern": "x.y",
                                    "verdict": "deny"})
         with self.assertRaises(ToolAccessError):
@@ -169,7 +171,7 @@ class TestRelatedPaths(TransactionCase):
         self.assertTrue(rule.active and row.exists())
 
     def test_own_parameters_not_writable_in_full_mode(self):
-        self.icp.set_param("cledoo_mcp.readonly", "False")
+        set_param(self.icp, "cledoo_mcp.readonly", "False")
         param = self.icp.search([("key", "=", "cledoo_mcp.readonly")])
         with self.assertRaises(ToolAccessError):
             self._call("update_record", {
@@ -185,7 +187,7 @@ class TestRelatedPaths(TransactionCase):
         self.assertTrue(res["id"])
 
     def test_guarded_nested_command_cannot_grant_superpower(self):
-        self.icp.set_param("cledoo_mcp.guard_mode", "superpower")
+        set_param(self.icp, "cledoo_mcp.guard_mode", "superpower")
         gf = ("group_ids" if "group_ids" in self.env["res.users"]._fields
               else "groups_id")
         user = self.env["res.users"].create({

@@ -18,6 +18,8 @@ from datetime import timedelta
 from odoo.fields import Datetime
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase, TransactionCase
+from ..lib.params import set_param
+from ..lib.auth import DEFAULT_KEY_SCOPE
 
 
 @tagged("post_install", "-at_install")
@@ -77,7 +79,7 @@ class TestSessionEndpoint(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].sudo().set_param(
+        set_param(cls.env["ir.config_parameter"].sudo(),
             "cledoo_mcp.enabled", "True")
         gf = ("group_ids" if "group_ids" in cls.env["res.users"]._fields
               else "groups_id")
@@ -86,7 +88,7 @@ class TestSessionEndpoint(HttpCase):
             gf: [(6, 0, [cls.env.ref("base.group_user").id])]})
         expiration = datetime.datetime.now() + datetime.timedelta(days=1)
         cls.key = cls.env["res.users.apikeys"].with_user(cls.user)._generate(
-            None, "session-test-key", expiration)
+            DEFAULT_KEY_SCOPE, "session-test-key", expiration)
         cls.env.flush_all()
 
     def _post(self, body, session_id=None):
