@@ -6,6 +6,7 @@ the chatter badge can render it."""
 from datetime import timedelta
 
 from odoo.fields import Datetime
+from odoo.release import version_info
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from ..lib.params import set_param
@@ -29,6 +30,21 @@ class TestMcpLabel(TransactionCase):
             {"model": "res.partner", "record_id": self.partner.id,
              "body": "labelled"}, context=context)
         return self.env["mail.message"].browse(res["message_id"])
+
+    def test_label_reaches_the_web_client(self):
+        """The badge needs mcp_name in the data sent to the browser; the
+        store API is different on each Odoo series."""
+        from odoo.addons.mail.tools.discuss import Store
+        msg = self._post(self.ctx)
+        if version_info[0] >= 20:
+            data = Store().add(
+                msg, "_store_message_fields")._build_result()
+        elif version_info[0] >= 19:
+            data = Store().add(msg).get_result()
+        else:
+            data = Store(msg).get_result()
+        row = next(m for m in data["mail.message"] if m["id"] == msg.id)
+        self.assertEqual(row["mcp_name"], self.env.user.login)
 
     def test_apikey_label_stamped(self):
         msg = self._post(self.ctx)

@@ -35,10 +35,15 @@ class MailMessage(models.Model):
                     vals.setdefault("mcp_name", name)
         return super().create(vals_list)
 
-    # The discuss store API diverged between the two supported series:
-    # 19 asks each model for its default store fields, 18 only exposes
-    # the imperative _to_store hook.
-    if version_info[0] >= 19:
+    # The discuss store API diverged between the supported series: 20
+    # builds a field list per message (_store_message_fields), 19 asks
+    # each model for its default store fields, 18 only exposes the
+    # imperative _to_store hook.
+    if version_info[0] >= 20:
+        def _store_message_fields(self, res, **kwargs):
+            super()._store_message_fields(res, **kwargs)
+            res.attr("mcp_name")
+    elif version_info[0] >= 19:
         def _to_store_defaults(self, target):
             return super()._to_store_defaults(target) + ["mcp_name"]
     else:
