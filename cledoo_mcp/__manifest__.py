@@ -6,7 +6,7 @@
     # 19, and a hard series prefix makes the *other* series refuse to
     # install. The release branches prefix it per series (18.0.2.0.0 on
     # branch 18.0, 19.0.2.0.0 on branch 19.0).
-    "version": "19.0.2.0.0",
+    "version": "20.0.2.0.0",
     "summary": "MCP Server for Odoo: connect Claude, ChatGPT, Copilot and any "
                "AI agent. Free and open source, secured by your own Odoo "
                "permissions, with guardrails, audit trail and policies.",
@@ -57,9 +57,11 @@ on-premise deployment.
         "static/description/screenshot_6_chatter_badge.png",
     ],
     "depends": ["base", "web", "base_setup", "mail"],
+    # Odoo 20 Enterprise: its own MCP server answers on the same /mcp route.
+    "excludes": ["ai_mcp"],
     "data": [
         "security/security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/mcp_model_profiles.xml",
         "data/mcp_data.xml",
         "data/governance_data.xml",
