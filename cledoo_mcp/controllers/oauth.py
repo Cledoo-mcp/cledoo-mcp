@@ -183,9 +183,16 @@ class McpOAuthController(http.Controller):
             "grant_types": ["authorization_code", "refresh_token"],
         }, status=201, no_store=True)
 
+    # website=True: the consent page renders web.frontend_layout, which the
+    # Website app extends with templates that read `website` / `main_object`
+    # from the qcontext. Odoo only injects those on website=True routes, so
+    # with website=False and Website installed the page dies with
+    # KeyError: 'website' (HTTP 500). Same reason Website re-routes
+    # /web/login with website=True. Harmless when Website is not installed.
+    # multilang=False: never redirect this OAuth endpoint to a /<lang>/ URL.
     @http.route("/mcp/oauth/authorize", type="http", auth="user",
-                methods=["GET", "POST"], csrf=True, website=False,
-                readonly=False)
+                methods=["GET", "POST"], csrf=True, website=True,
+                multilang=False, readonly=False)
     def authorize(self, **kw):
         if not _enabled():
             return request.not_found()

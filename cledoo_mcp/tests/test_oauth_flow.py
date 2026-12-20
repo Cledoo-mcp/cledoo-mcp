@@ -48,6 +48,19 @@ class TestOAuthAuthorize(HttpCase):
         self.assertIn("frame-ancestors",
                       r.headers.get("Content-Security-Policy", ""))
 
+    def test_authorize_route_is_website_aware(self):
+        # The consent page uses web.frontend_layout; with the Website app
+        # installed that layout needs `website` in the qcontext, which Odoo
+        # only provides on website=True routes (KeyError 'website' -> 500
+        # otherwise). The consent tests above reproduce the 500 when run on
+        # a database with Website installed; this guard runs everywhere.
+        rules = [r for r in self.env["ir.http"].routing_map().iter_rules()
+                 if r.rule == "/mcp/oauth/authorize"]
+        self.assertTrue(rules, "authorize route not registered")
+        routing = rules[0].endpoint.routing
+        self.assertTrue(routing.get("website"))
+        self.assertFalse(routing.get("multilang"))
+
     def test_consent_allow_issues_code_to_redirect(self):
         self.authenticate("admin", "admin")
         # Fetch consent page to obtain csrf_token from the rendered form.
